@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>终端领域软硬结合板（Rigid-Flex）专利全景报告 2026-12</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7"></script>
+<style>
+.hero-dark { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); color: #fff; padding: 52px 40px; border-radius: 16px; margin-bottom: 22px; }
+.hero-dark h1 { font-size: 28px; margin-bottom: 10px; }
+.hero-dark p { opacity: .85; margin-bottom: 14px; }
+.hero-meta { font-size: 13px; opacity: .75; }
+.toc { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; line-height: 2.1; }
+.toc a { color: var(--info); text-decoration: none; }
+
+:root {
+    --primary: #1a1a2e;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --info: #3b82f6;
+    --danger: #ef4444;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --text-sub: #6b7280;
+    --border: #e5e7eb;
+    --knowledge-1: #eff6ff;
+    --knowledge-2: #dbeafe;
+    --knowledge-border: #3b82f6;
+    --highlight-bg: #fffbeb;
+    --highlight-border: #f59e0b;
+}
+[data-theme="dark"] {
+    --primary: #e5e7eb;
+    --accent: #fbbf24;
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --text: #e5e7eb;
+    --text-sub: #94a3b8;
+    --border: #334155;
+    --knowledge-1: #172554;
+    --knowledge-2: #1e3a8a;
+    --highlight-bg: #451a03;
+    --highlight-border: #f59e0b;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: "Microsoft YaHei", "PingFang SC", sans-serif; line-height: 1.7; }
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+.chapter { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 36px 36px 28px; margin-bottom: 28px; }
+.chapter h2 { font-size: 24px; color: var(--text); margin-bottom: 6px; border-left: 6px solid var(--accent); padding-left: 14px; }
+.chapter-intro { color: var(--text-sub); font-size: 15px; margin: 10px 0 22px; }
+h3 { font-size: 19px; margin: 30px 0 14px; color: var(--text); }
+h4 { font-size: 16px; margin: 18px 0 10px; }
+/* 知识加油站 */
+.knowledge-box {
+    background: linear-gradient(135deg, var(--knowledge-1), var(--knowledge-2));
+    border: 2px solid var(--knowledge-border);
+    border-radius: 12px; padding: 26px 24px 20px; position: relative; margin: 22px 0;
+}
+.knowledge-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.knowledge-header h3 { margin: 0; font-size: 17px; color: var(--text); }
+.knowledge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.knowledge-card { background: var(--card-bg); border-radius: 10px; padding: 16px 18px; }
+.knowledge-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--info); }
+.knowledge-card p, .knowledge-card li { font-size: 14px; color: var(--text); }
+.knowledge-card ul { padding-left: 18px; }
+/* 统计卡片 */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+.stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; }
+.stat-value { font-size: 30px; font-weight: 700; color: var(--info); }
+.stat-label { font-size: 13px; color: var(--text-sub); margin-top: 4px; }
+/* 图表与表格 */
+.chart-container { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 16px 0; height: 360px; position: relative; }
+.chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.data-table th, .data-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+.data-table th { background: var(--knowledge-1); color: var(--text); }
+.table-scroll { overflow-x: auto; }
+/* 高亮框 */
+.highlight-box { background: var(--highlight-bg); border-left: 5px solid var(--highlight-border); border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.highlight-box h4 { margin: 0 0 8px; color: var(--text); }
+.highlight-box ol, .highlight-box ul { padding-left: 20px; }
+.highlight-box li { margin: 5px 0; font-size: 14.5px; }
+/* 专利卡片 */
+.patent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+.patent-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; transition: all .25s ease; display: flex; flex-direction: column; }
+.patent-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.patent-card.key { border: 2px solid var(--info); background: linear-gradient(180deg, var(--knowledge-1), var(--card-bg) 60px); }
+.pnum { font-size: 13px; margin-bottom: 6px; }
+.pnum a { color: var(--info); text-decoration: none; font-weight: 600; }
+.ptitle { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+.pmeta { font-size: 12px; color: var(--text-sub); margin-bottom: 8px; }
+.patent-card .pimg { width: 100%; max-height: 100px; object-fit: contain; margin: 8px 0; border-radius: 4px; }
+.pdesc { font-size: 13px; margin: 4px 0; color: var(--text); }
+.presearch { font-size: 13px; margin-top: 8px; padding: 8px 10px; background: var(--highlight-bg); border-radius: 8px; }
+.plink { font-size: 12px; margin-top: auto; padding-top: 8px; }
+.plink a { color: var(--info); text-decoration: none; }
+.section-tag { display: inline-block; background: var(--info); color: #fff; font-size: 13px; border-radius: 6px; padding: 2px 12px; margin: 14px 0 6px; }
+.toolbar { text-align: right; margin-bottom: 12px; }
+.toolbar button { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+@media (max-width: 900px) {
+    .patent-grid { grid-template-columns: repeat(2, 1fr); }
+    .knowledge-grid, .chart-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .chapter { padding: 22px 16px; }
+}
+@media (max-width: 600px) {
+    .patent-grid { grid-template-columns: 1fr; }
+}
+@media print {
+    .toolbar { display: none; }
+    .chapter { border: none; box-shadow: none; }
+    .patent-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="toolbar"><button onclick="toggleTheme()">🌓 深色/浅色切换</button></div>
+
+<div class="hero-dark">
+    <h1>终端领域软硬结合板（Rigid-Flex）专利全景报告</h1>
+    <p>终端整机设计视角 · 六大互连战场 · 50项重点专利族卡片</p>
+    <div class="hero-meta">报告期：2026年12月 ｜ 检索命中：756件（2024-2026）｜ 数据来源：智慧芽 ｜ 生成日期：2026-12-04</div>
+</div>
+<nav class="toc">
+    <b>目录</b>：
+    <a href="#ch1">一、概述与核心发现</a> ｜
+    <a href="#ch2">二、整机空间堆叠与主板互连</a> ｜
+    <a href="#ch3">三、摄像与传感模组互连</a> ｜
+    <a href="#ch4">四、显示与转轴区互连</a> ｜
+    <a href="#ch5">五、电源与无线充电互连</a> ｜
+    <a href="#ch6">六、天线射频一体化</a> ｜
+    <a href="#ch7">七、新形态终端与可靠性</a> ｜
+    <a href="#ch8">八、研发布局建议</a>
+</nav>
+
+<div class="chapter" id="ch1">
+    <h2>一、概述与核心发现</h2>
+    <p class="chapter-intro">本报告以<b>终端整机设计视角</b>扫描软硬结合板（Rigid-Flex）技术版图：不看板厂怎么做板，只看终端怎么用板。围绕整机堆叠、摄像传感、显示转轴、电源充电、天线射频、新形态可靠性六大战场，从 756 件检索专利中筛出 50 项重点专利族卡片（覆盖57件专利），提炼可服务于互连设计与 FRCC 预研的布局线索。</p>
+
+    <!-- 1.1 检索概况 -->
+    <h3>1.1 检索概况</h3>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">756</div><div class="stat-label">检索命中专利（件，2024-2026）</div></div>
+        <div class="stat-card"><div class="stat-value">6</div><div class="stat-label">技术焦点领域</div></div>
+        <div class="stat-card"><div class="stat-value">78</div><div class="stat-label">高相关池（≥4分，跨章去重后）</div></div>
+        <div class="stat-card"><div class="stat-value">50</div><div class="stat-label">重点专利族卡片（覆盖57件专利，含同族合并）</div></div>
+    </div>
+    <div class="table-scroll">
+    <table class="data-table">
+        <tr><th>章</th><th>技术焦点</th><th>检索命中</th><th>≥4分（去重后）</th><th>重点专利</th><th>申请年分布 2024/2025/2026</th></tr>
+        <tr><td>二</td><td>整机空间堆叠与主板互连</td><td>182</td><td>24</td><td>10</td><td>59 / 77 / 46</td></tr>
+        <tr><td>三</td><td>摄像与传感模组互连</td><td>106</td><td>23</td><td>12</td><td>32 / 46 / 28</td></tr>
+        <tr><td>四</td><td>显示与转轴区互连</td><td>191</td><td>11</td><td>8</td><td>65 / 79 / 47</td></tr>
+        <tr><td>五</td><td>电源与无线充电互连</td><td>124</td><td>8</td><td>8</td><td>29 / 62 / 33</td></tr>
+        <tr><td>六</td><td>天线射频一体化</td><td>59</td><td>4</td><td>4</td><td>15 / 21 / 23</td></tr>
+        <tr><td>七</td><td>新形态终端与可靠性</td><td>94</td><td>8</td><td>8</td><td>11 / 48 / 35</td></tr>
+        <tr><th>合计</th><th>—</th><th>756</th><th>78</th><th>50</th><th>211 / 333 / 212</th></tr>
+    </table>
+    </div>
+
+    <!-- 1.2 技术焦点分布 -->
+    <h3>1.2 技术焦点分布</h3>
+    <div class="chart-grid">
+        <div class="chart-container"><canvas id="focusChart"></canvas></div>
+        <div class="chart-container"><canvas id="focusQualifiedChart"></canvas></div>
+    </div>
+    <div class="highlight-box">
+        <h4>💡 分布解读</h4>
+        <ul>
+            <li>命中量前三：显示转轴（191）、整机堆叠（182）、电源充电（124）——与终端结构创新最活跃的三个区域一致；</li>
+            <li>高相关率差异大：摄像模组章高达 21.7%（106件中23件），天线章仅 6.8%（大量军用/星载噪声）；</li>
+            <li>2025 年是申请高峰（333件），2026 年（212件，含未审结公开）趋势延续，折叠与穿戴两波需求叠加。</li>
+        </ul>
+    </div>
+
+    <!-- 1.3 知识加油站 -->
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>📚</span><h3>知识加油站：软硬结合板 × 终端整机设计（总览）</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>为什么终端厂都在看软硬结合板</h4>
+                <ul>
+                    <li>整机厚度见底后，Z向堆叠成为唯一增量空间，软硬板是"立体布线"的承载体</li>
+                    <li>连接器是可靠性和高度的双重负担，软硬一体是"去连接器"的最短路径</li>
+                    <li>折叠/穿戴等新形态把"弯折"变成常态工况，刚挠结构从选配变必配</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>六大战场一览</h4>
+                <ul>
+                    <li>① 整机堆叠：堆叠解耦、主板-副板一体、Z向互连</li>
+                    <li>② 摄像传感：模组3D安装、OIS/可变光圈互连、嵌入式超薄</li>
+                    <li>③ 显示转轴：穿轴信号/供电、铰链区寿命、轻薄邦定</li>
+                    <li>④ 电源充电：电池空间争夺、保护板集成、线圈一体</li>
+                    <li>⑤ 天线射频：缝隙/耦合辐射、LCP低损耗</li>
+                    <li>⑥ 新形态可靠性：异形腔体、弯折寿命、可拉伸互联</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>与 FRCC 预研的关系</h4>
+                <ul>
+                    <li>第四章弘信"纯胶/半固化片同层混压"直接对应 FRCC 减薄工艺路线</li>
+                    <li>第二章堆叠解耦/垂直出板是 FRCC 替代 FOP/POF 的结构参照</li>
+                    <li>第七章弯折可靠性数据可支撑 FRCC 寿命评价体系</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>读报告的方法</h4>
+                <ul>
+                    <li>每章 N.4 的第一类=行业风向标，看方向；</li>
+                    <li>第二类=可转化预研，看细节；</li>
+                    <li>卡片链接直达智慧芽原文，附图取自专利说明书附图。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1.4 核心发现 -->
+    <h3>1.4 核心发现</h3>
+    <div class="highlight-box">
+        <ol>
+            <li><b>量在板厂，势在终端</b>：756 件命中中约半数为板厂制程/材料专利（多为3分），真正定义终端堆叠方向的是三星、荣耀、华为、小米及新形态器件厂商的结构专利；</li>
+            <li><b>摄像模组互连是最富矿</b>：高相关率 21.7% 全场最高，华为防抖云台/OIS、丘钛"硬-柔-硬"、天实精工嵌入式超薄（原文量化：光学高度降150μm）成体系；</li>
+            <li><b>转轴互连进入专利密集期</b>：荣耀（导电部接触、FPC贯穿焊接）与三星（铰链区复合膜）在折叠形态上展开路线竞争，是互连结构差异化主战场；</li>
+            <li><b>穿戴新形态是增量市场</b>：戒指/眼镜/眼罩类 2025-2026 申请激增，异形腔体+超轻薄+贴肤弯折催生刚挠板新需求，慧明镜腿方案体积缩减一半；</li>
+            <li><b>天线一体是薄弱区也是机会区</b>：终端相关仅 4 件达标，三星/歌尔已先行布局缝隙天线与外壳耦合辐射，LCP天线FPC与软硬一体值得前瞻投入。</li>
+        </ol>
+    </div>
+</div>
+<div class="chapter" id="ch2">
+    <h2>二、整机空间堆叠与主板互连布局 专利分析</h2>
+    <p class="chapter-intro">本章聚焦软硬结合板在终端整机内部的"空间战"：L形/异形刚挠板如何替代传统FPC+连接器的离散互连，实现主板-副板一体化、Z向立体安装与不等厚空间适配。检索命中182件（2024-2026年申请），筛选后重点呈现10件专利——终端厂商（三星/小米/荣耀）的整机结构与新形态器件（智能戒指）的高密度互连是两条最活跃的主线。</p>
+
+    <!-- 知识加油站 -->
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>📚</span><h3>知识加油站：软硬结合板 × 终端整机堆叠</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>技术演进：从"连接件"到"堆叠骨架"</h4>
+                <ul>
+                    <li>1.0 时代：FPC 仅作板间连接件，配 BTB/ZIF 连接器</li>
+                    <li>2.0 时代：Z形/异形 FPC 承担立体转接，仍需补强+连接器</li>
+                    <li>3.0 时代：软硬结合板直接承担"堆叠骨架"，刚性区载件、柔性区走线，连接器数量趋零</li>
+                    <li>前沿：堆叠解耦架构（刚性板/弯折FPC/转接板分立制造再集成）</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>终端堆叠三大核心挑战</h4>
+                <ul>
+                    <li><b>Z向空间</b>：器件高度差与整机厚度的矛盾，催生层叠/错位/嵌入式布局</li>
+                    <li><b>动态弯折</b>：弯折区与高密度载件区工艺互相制约，弯矩集中于刚挠边界</li>
+                    <li><b>装配公差</b>：模组厂多段折弯累积公差，影响良率与可维修性</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>可借鉴方向（互连设计视角）</h4>
+                <ul>
+                    <li>刚挠边界局部减薄/凹陷，释放弯矩与元件面积</li>
+                    <li>主板-副板圆周/层叠重叠 + 焊盘阵列，替代板对板连接器</li>
+                    <li>刚性区嵌入感光/传感芯片，换取模组高度</li>
+                    <li>双焊接区/可修复设计，提升软硬结合可靠性与返修性</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>方案对比</h4>
+                <div class="table-scroll">
+                <table class="data-table">
+                    <tr><th>维度</th><th>传统FPC+连接器</th><th>软硬一体堆叠</th></tr>
+                    <tr><td>占用空间</td><td>连接器高度+插拔区</td><td>省连接器，Z向压缩</td></tr>
+                    <tr><td>可靠性</td><td>插拔件松动/断线风险</td><td>一体互连，结合力是关键</td></tr>
+                    <tr><td>可维修性</td><td>可插拔易换</td><td>需焊接/可拆卸ZIF补偿</td></tr>
+                    <tr><td>弯折寿命</td><td>受弯折区走线制约</td><td>解耦式设计可独立优化</td></tr>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检索概况 -->
+    <h3>2.1 检索概况</h3>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">182</div><div class="stat-label">检索命中专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">24</div><div class="stat-label">高相关（≥4分，跨章去重后）</div></div>
+        <div class="stat-card"><div class="stat-value">10</div><div class="stat-label">本章重点专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">2024-2026</div><div class="stat-label">申请日分布 59/77/46</div></div>
+    </div>
+    <div class="highlight-box">
+        <h4>📌 本章概况速览</h4>
+        <ul>
+            <li><b>TOP3 申请人</b>：深圳实锐泰（22件）、珠海杰赛（14件）、华为/金百泽/航天电器（各3件）——申请量集中在制板厂</li>
+            <li><b>技术热点</b>：堆叠解耦、Z向立体互连、主板-副板高密度对接、不等厚空间适配、连接器替代</li>
+            <li><b>一句话小结</b>：制板厂以工艺类专利占量，但真正定义终端堆叠方向的是三星、小米及新形态器件厂商的结构专利。</li>
+        </ul>
+    </div>
+
+    <!-- TOP申请人 -->
+    <h3>2.2 TOP申请人分析</h3>
+    <div class="chart-container"><canvas id="ch2_applicantsChart"></canvas></div>
+    <div class="table-scroll">
+    <table class="data-table">
+        <tr><th>排名</th><th>申请人（归一化）</th><th>申请量（件）</th><th>布局特征</th></tr>
+        <tr><td>1</td><td>深圳实锐泰科技</td><td>22</td><td>刚挠板立体成型/垂直出板制程</td></tr>
+        <tr><td>2</td><td>珠海杰赛科技</td><td>14</td><td>主副板互连、不等厚刚挠板</td></tr>
+        <tr><td>3</td><td>华为</td><td>3</td><td>整机互连/模组结构</td></tr>
+        <tr><td>4</td><td>惠州金百泽电路</td><td>3</td><td>刚挠板制程</td></tr>
+        <tr><td>5</td><td>贵州航天电器</td><td>3</td><td>整星刚挠互连（立体布局可借鉴）</td></tr>
+        <tr><td>6</td><td>福莱盈电子</td><td>3</td><td>刚挠板工艺</td></tr>
+        <tr><td>7</td><td>生益电子</td><td>3</td><td>材料/制程</td></tr>
+        <tr><td>8</td><td>信利光电</td><td>2</td><td>摄像模组堆叠</td></tr>
+    </table>
+    </div>
+    <div class="highlight-box">
+        <h4>💡 洞察：量在板厂，势在终端</h4>
+        <ul>
+            <li>TOP2 申请人为制板厂，专利以压合、成型类制程为主（打分多为3分），对终端设计的直接参考价值有限；</li>
+            <li>终端/器件厂商单件价值高：三星刚挠边界凹陷、小米双焊接区、新国都戒指圆周互连，均直指整机堆叠痛点；</li>
+            <li>航天/军工的整星互连专利（航天电器×3）在"无缆化立体布局"上与手机主板-副板一体化同构，值得跨域借鉴。</li>
+        </ul>
+    </div>
+
+    <!-- 技术热点 -->
+    <h3>2.3 技术热点分析</h3>
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>🔍</span><h3>子方向分布（基于24件高相关专利）</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card"><h4>堆叠解耦架构（5件）</h4><p>刚性板承载高密度器件、弯折FPC独立优化、转接板集成——斯纳普族是代表，长电/美光将其延伸到芯片堆叠级。</p></div>
+            <div class="knowledge-card"><h4>Z向立体互连（6件）</h4><p>垂直出板、折叠层叠、弯折触接等三维布线手段，压缩整机X-Y占板、换取Z向自由度。</p></div>
+            <div class="knowledge-card"><h4>主板-副板一体化（5件）</h4><p>圆周重叠焊盘阵列、双焊接区、ZIF可拆卸接口——目标是干掉板对板连接器。</p></div>
+            <div class="knowledge-card"><h4>模组空间适配（5件）</h4><p>硬-柔-硬替代Z形FPC、模组错位布局，直接服务摄像/指纹模组小型化。</p></div>
+            <div class="knowledge-card"><h4>刚挠边界与可靠性（3件）</h4><p>边界凹陷、防折痕加固、结合力增强——解决刚挠板最经典的失效模式。</p></div>
+        </div>
+    </div>
+
+    <!-- 重点专利 -->
+    <h3>2.4 重点专利详解</h3>
+    <span class="section-tag">第一类 · 领域关键专利</span>
+    <div class="patent-grid">
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=00dca0fd-45bf-416c-b0ab-969be092f7ca&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=ljCZSqg23nzCuwWMy9P11rvSu8yZci%2B4wa5dxSccm8Q%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">CN122642132A</a><span style="color:var(--text-sub)">（同族4件：US20250247958A1 / WO2025166053A1 / US63627645P0）</span></div>
+            <div class="ptitle">在刚挠结合板上堆叠板以将动态弯折解耦</div>
+            <div class="pmeta">🏢 斯纳普公司 | 📅 实质审查</div>
+            <img src="images/CN122642132A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>刚性PCB、弯折FPC、转接板分立制造再集成，堆叠与动态弯折解耦</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>高引脚细间距器件与动态弯折制造工艺不兼容，良率与挠性寿命双低</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>高复杂度器件（>100引脚、<0.4mm间距）隔离于刚性板，转接板互连弯折优化的FPC</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>提高制造与弯折循环良率，支持复杂器件与动态挠曲共存</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=00dca0fd-45bf-416c-b0ab-969be092f7ca&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=ljCZSqg23nzCuwWMy9P11rvSu8yZci%2B4wa5dxSccm8Q%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=c30a5800-2ff7-4015-9d74-501466c1f8fb&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=J8dvD0VWebiYqXdeY7WA9A7RuxJjW4Qm%2FcLUhr1DXcc%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">EP4701350A1</a></div>
+            <div class="ptitle">刚性-柔性电路板和包括其的电子设备</div>
+            <div class="pmeta">🏢 三星电子 | 📅 公开</div>
+            <img src="images/EP4701350A1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>刚挠边界处刚性绝缘层侧表面设凹陷，降弯矩兼增元件面积</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>刚挠边界弯矩大易损坏开裂，可折叠设备内部空间有限</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>刚性绝缘层在柔刚边界设置凹陷部分，降低弯曲应力</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>降低柔性部分受损风险，最大化元件放置面积</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=c30a5800-2ff7-4015-9d74-501466c1f8fb&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=J8dvD0VWebiYqXdeY7WA9A7RuxJjW4Qm%2FcLUhr1DXcc%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=a742561d-933f-45e6-b991-9ef246b54c01&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=dneCeiyUx%2BOMBD%2FViMDMqbublJ5QQKvGBXGIj1EhYUs%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">CN122739827A</a></div>
+            <div class="ptitle">一种智能戒指电路结构以及智能戒指</div>
+            <div class="pmeta">🏢 深圳新国都极算 | 📅 实质审查</div>
+            <img src="images/CN122739827A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>主板软硬板+副板FPC沿戒指圆周重叠，焊盘阵列互连+连续接地屏蔽</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>微弱生理信号采集电路与电源驱动电路电气耦合干扰</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>圆周部分重叠区焊盘阵列电连接，接地焊盘分组电气隔离</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>降低电气耦合，提升微弱信号采集稳定性与结构紧凑性</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=a742561d-933f-45e6-b991-9ef246b54c01&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=dneCeiyUx%2BOMBD%2FViMDMqbublJ5QQKvGBXGIj1EhYUs%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=06eaa0f1-229e-45aa-a1db-1e2d7cbc11fd&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=zvHGf42%2Bk%2BseT8sel%2FzxQC2BVRPm2xxYe56X7B2HtSM%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">US12674928B2</a></div>
+            <div class="ptitle">背光式手指特征识别结构</div>
+            <div class="pmeta">🏢 达方电子 | 📅 已授权</div>
+            <img src="images/US12674928B2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>照明器与传感器沿堆叠方向错位，柔性-刚性复合板减薄</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>多层板堆叠减薄难，FPC弯曲半径限制减薄设计</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>传感器切退避空间+光导件导光+刚挠复合电路板</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>有效降低整体厚度，提高空间利用率，便于组装</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=06eaa0f1-229e-45aa-a1db-1e2d7cbc11fd&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=zvHGf42%2Bk%2BseT8sel%2FzxQC2BVRPm2xxYe56X7B2HtSM%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=b770dda5-6642-430e-9c01-4f95c1e4949b&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=P2DTQPTM2AvUTNVNCVFQtzAz9%2BoY0c0lMOyhOTCobYs%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">CN120676522A</a></div>
+            <div class="ptitle">一种软硬结合板及其制备方法</div>
+            <div class="pmeta">🏢 北京小米移动软件 | 📅 实质审查</div>
+            <img src="images/CN120676522A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>堆叠区设双焊接区增强软硬板结合力，且支持修复</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>软硬板结合力小易分离断路，粘合繁琐且无法修复</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>第一/第二焊接区覆盖不同功能区，焊盘或焊锡桥连接</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>显著增强结合力，简化制程，提高利用率与修复能力</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=b770dda5-6642-430e-9c01-4f95c1e4949b&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=P2DTQPTM2AvUTNVNCVFQtzAz9%2BoY0c0lMOyhOTCobYs%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <span class="section-tag">第二类 · 可转化为预研的专利</span>
+    <div class="patent-grid">
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=c7f59d28-50f3-4614-81aa-296c21187f1d&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=BhcUMbZi4Z4MbkYTTniyS1PLypmVNy89kGKsqVmFrMw%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">US20260198387A1</a></div>
+            <div class="ptitle">堆叠式封装结构及其形成方法</div>
+            <div class="pmeta">🏢 长电微电子(江阴) | 📅 实质审查</div>
+            <img src="images/US20260198387A1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>FPC与芯片堆叠结构非平行安装，弯折贴装至堆叠侧面</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>平行安装的附加芯片占表面积大，限制集成数量</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>FPC第一部分贴堆叠上表面，第二部分弯折至侧面立体互连</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>减少水平占位，增加芯片数量与连接路径，提高带宽</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>封装级Z向互连思路可迁移到手机3D堆叠/封装阶梯化设计</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=c7f59d28-50f3-4614-81aa-296c21187f1d&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=BhcUMbZi4Z4MbkYTTniyS1PLypmVNy89kGKsqVmFrMw%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=0e4576d4-f921-488b-9bb4-4cdbecd9580c&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=XegeXhEjBc7zD6KNFxSbZpseSfSlBWqJ3HBRpSr1j2k%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">US20250259972A1</a></div>
+            <div class="ptitle">具有用于管理高芯片堆叠结构的系统和方法的半导体组件</div>
+            <div class="pmeta">🏢 美光科技 | 📅 实质审查</div>
+            <img src="images/US20250259972A1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>刚挠电路弯折使芯片堆叠垂直对齐，互连走线最短化</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>堆叠模具互连数量增加致布线复杂、短路风险</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>两刚性区经柔性部分连接，芯片分装两侧，弯折后垂直对齐+阻抗控制</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>减少互连占位与短路问题，提高信号完整性</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>3D堆叠垂直互连+阻抗控制，服务高密度存储/算力堆叠预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=0e4576d4-f921-488b-9bb4-4cdbecd9580c&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=XegeXhEjBc7zD6KNFxSbZpseSfSlBWqJ3HBRpSr1j2k%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=82da52bf-eef9-4fa9-bf4a-2207218a3304&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=iE6pLTu%2FdJ3Rze25zrIpfgx7r8XpzZHfdspES4Msopg%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">CN123183693A</a></div>
+            <div class="ptitle">一种Type-c可拆卸式连接器组件</div>
+            <div class="pmeta">🏢 东莞欧联电子 | 📅 公开</div>
+            <img src="images/CN123183693A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>软硬板+ZIF可拆卸插接，连接器高度间距可调</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>Type-C连接器安装位置不可调、维修不便、成本高</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>硬性板SMT焊连接器，柔性板端部接触端插接ZIF</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>连接强度提升，可拆卸维修，降低重新开发成本</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>接口区"软硬+可拆卸"方案兼顾维修性，可用于快拆结构预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=82da52bf-eef9-4fa9-bf4a-2207218a3304&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=iE6pLTu%2FdJ3Rze25zrIpfgx7r8XpzZHfdspES4Msopg%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=69188c28-8722-4b81-9798-0732a58f3c4e&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=mEDFPxgZ8PfNqUyxRiXgExWKr9IaLxBrw%2Bc%2B6adV5mM%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">CN119603891A</a></div>
+            <div class="ptitle">一种柔性板垂直于板面的刚挠结合板制作方法</div>
+            <div class="pmeta">🏢 深圳实锐泰科技 | 📅 已授权</div>
+            <img src="images/CN119603891A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>柔性板从刚性板板面垂直伸出的立体刚挠结构成型</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>空间受限模块缺少垂直出板的刚挠板制作方法</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>开窗芯板/覆型板/离型层叠排压合，覆膜区穿窗成型</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>实现垂直立体互连，有效利用空间，适合高密度集成</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>Z向垂直互连工艺路径，可评估用于立体堆叠预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=69188c28-8722-4b81-9798-0732a58f3c4e&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=mEDFPxgZ8PfNqUyxRiXgExWKr9IaLxBrw%2Bc%2B6adV5mM%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=fdbf6d3e-5d1f-4b69-bf67-534820f66c88&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=Zz%2FeYuf4ElmylbHOpUmzvagk5YqWaAcExmy0yPepfgg%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">CN121453038A</a></div>
+            <div class="ptitle">刚柔结合折叠式惯性测量装置及系统</div>
+            <div class="pmeta">🏢 杭州云江科技 | 📅 实质审查</div>
+            <img src="images/CN121453038A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>FPC折叠层叠+补强板厚度差形成层间空隙填减振材料</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>微型化场景结构冗余、抗冲击差、传感器易损</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>中心主电路区+分支延伸区折叠粘接成立体结构，包裹传感器</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>超小尺寸轻量化，强冲击环境下高可靠</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>折叠层叠+减振空隙结构可用于手机内传感器模组防护预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=fdbf6d3e-5d1f-4b69-bf67-534820f66c88&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=Zz%2FeYuf4ElmylbHOpUmzvagk5YqWaAcExmy0yPepfgg%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <!-- 小结 -->
+    <h3>2.5 本章小结</h3>
+    <div class="highlight-box">
+        <ol>
+            <li><b>架构趋势</b>：软硬结合板从"连接件"升级为"堆叠骨架"，斯纳普的堆叠解耦架构是标志性路线；</li>
+            <li><b>边界治理</b>：三星刚挠边界凹陷+小米双焊接区，分别从弯矩释放和结合力两端解决刚挠板最经典失效；</li>
+            <li><b>连接器替代</b>：主板-副板圆周焊盘阵列（新国都）、单FPC直连等方案持续压缩连接器数量与Z向高度；</li>
+            <li><b>跨域借鉴</b>：长电/美光把软硬互连推进到芯片堆叠级，航天整星无缆化布局与手机主板一体化同构；</li>
+            <li><b>布局建议</b>：重点关注刚挠边界结构设计、可修复结合工艺、Z向垂直互连三条可转化路径。</li>
+        </ol>
+    </div>
+</div>
+<div class="chapter" id="ch3">
+    <h2>三、摄像与传感模组软硬互连 专利分析</h2>
+    <p class="chapter-intro">本章聚焦摄像与传感模组这一软硬结合板的"最富矿"场景：从Z形FPC到硬-柔-硬RFPC的互连架构迁移，OIS/可变光圈/翻转等动态机构下的悬丝与多轴互连，以及感光芯片嵌入、线圈一体成型、露铜接地与通孔导热等功能化延伸。检索命中106件（2024-2026年申请），筛选后重点呈现12件专利——模组厂（丘钛/信利/中蓝/天实精工）与终端厂（华为）的结构专利主导高质量布局，板厂制程类已降权。</p>
+
+    <!-- 知识加油站 -->
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>📚</span><h3>知识加油站：软硬结合板 × 摄像传感模组</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>模组互连演进：Z形FPC → 软硬一体</h4>
+                <ul>
+                    <li>1.0：Z形/多段FPC + 补强 + BTB/ZIF连接器，外壳需预留容纳空间，弯折公差累积</li>
+                    <li>2.0：FPC与支架/壳体一体布线，仍依赖Z形段与对位工序</li>
+                    <li>3.0：硬-柔-硬RFPC直接替代Z形FPC，柔性段兼作弹性支撑/悬丝，连接器减至最少（丘钛）</li>
+                    <li>进阶：软硬板不再只"连"——承载线圈一体成型、芯片嵌入、露铜接地、导热铜件</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>OIS / 可变光圈 / 超薄化带来的互连挑战</h4>
+                <ul>
+                    <li><b>多轴动态</b>：X/Y平移+Z滚转、云台双轴旋转，FPC须在行程内兼顾阻抗稳定与疲劳寿命</li>
+                    <li><b>传感器位移 vs 镜头位移</b>：位移路线决定FPC走向、悬丝长度与防断线设计</li>
+                    <li><b>驱动一体</b>：线圈/磁石与软硬板一体化，互连即驱动结构本身</li>
+                    <li><b>高度极限</b>：超薄/潜望模组把互连"塞"进芯片开槽、支架通孔、基座侧壁</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>可借鉴方向（互连设计视角）</h4>
+                <ul>
+                    <li>硬-柔-硬替代Z形FPC，把弯折段做成功能件（弹性支撑/双线路悬丝）</li>
+                    <li>动态机构用"双线路悬丝+连通部"实现供电/信号双向传输，尺寸不随轴数膨胀</li>
+                    <li>RFPC开槽嵌感光芯片、支架通孔嵌阻容，向Z向要高度</li>
+                    <li>硬质露铜区连上下壳体做接地；通孔+铜片搭接做热-电协同路径</li>
+                    <li>驱动线圈一体成型于软硬板，取消空心线圈分立组装</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>方案对比</h4>
+                <div class="table-scroll">
+                <table class="data-table">
+                    <tr><th>维度</th><th>Z形FPC+连接器</th><th>RFPC软硬一体</th></tr>
+                    <tr><td>模组高度</td><td>弯折半径+补强+连接器叠加</td><td>开槽嵌芯片/嵌件，光学高度可下探</td></tr>
+                    <tr><td>动态行程</td><td>弯折区疲劳、多段公差累积</td><td>悬丝/弹性段+双线路独立优化</td></tr>
+                    <tr><td>组装方式</td><td>多段对位、主动对准工序多</td><td>平面SMT后折弯/线圈一体成型</td></tr>
+                    <tr><td>功能集成</td><td>仅互连</td><td>互连+驱动线圈+接地+导热</td></tr>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检索概况 -->
+    <h3>3.1 检索概况</h3>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">106</div><div class="stat-label">检索命中专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">23</div><div class="stat-label">高相关（≥4分）</div></div>
+        <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">本章重点专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">2024-2026</div><div class="stat-label">申请日分布 32/46/28</div></div>
+    </div>
+    <div class="highlight-box">
+        <h4>📌 本章概况速览</h4>
+        <ul>
+            <li><b>TOP3 申请人</b>：重庆天实精工（5件）、珠海杰赛（3件）、精工爱普生（3件）——模组厂以结构专利占优，板厂以制程占量</li>
+            <li><b>技术热点关键词</b>：硬-柔-硬替代Z形FPC、立体堆叠/折叠摆放、OIS多轴悬丝互连、RFPC嵌入超薄、线圈一体成型、接地/导热增强</li>
+            <li><b>一句话小结</b>：本章是全报告最富矿——软硬结合板在摄像模组中已从"互连件"升级为"骨架+神经"，模组厂与终端厂的结构专利定义了演进方向。</li>
+        </ul>
+    </div>
+
+    <!-- TOP申请人 -->
+    <h3>3.2 TOP申请人分析</h3>
+    <div class="chart-container"><canvas id="ch3_applicantsChart"></canvas></div>
+    <div class="table-scroll">
+    <table class="data-table">
+        <tr><th>排名</th><th>申请人（归一化）</th><th>申请量（件）</th><th>布局特征</th></tr>
+        <tr><td>1</td><td>重庆天实精工</td><td>5</td><td>超薄RFPC嵌入感光芯片、翻转模组互连、模组散热结构</td></tr>
+        <tr><td>2</td><td>珠海杰赛</td><td>3</td><td>刚挠板制程（取消透气孔/防留胶/厚铜）</td></tr>
+        <tr><td>3</td><td>精工爱普生</td><td>3</td><td>传感器模块封装柔性配线引出+定位安装结构（同族思路）</td></tr>
+        <tr><td>4</td><td>上海感图</td><td>2</td><td>软硬板AOI缺陷检测算法（无互连结构，参考弱）</td></tr>
+        <tr><td>5</td><td>辰瑞光学</td><td>2</td><td>指纹模组双电路板+导光发光结构</td></tr>
+        <tr><td>6</td><td>信利光电</td><td>2</td><td>摄像模组软硬板折叠立体堆叠</td></tr>
+        <tr><td>7</td><td>华为</td><td>2</td><td>OIS防抖云台折叠电路板、OIS电机FPC侧壁布线</td></tr>
+        <tr><td>8</td><td>广东紫文星</td><td>2</td><td>薄型指纹软硬板+金手指互连（键鼠外设）</td></tr>
+    </table>
+    </div>
+    <div class="highlight-box">
+        <h4>💡 洞察：终端/模组厂专利质量高，板厂制程已降权</h4>
+        <ul>
+            <li><b>终端厂</b>：华为两件（防抖云台折叠电路板、OIS电机FPC基座侧壁布线）均处5分档，直指多轴防抖互连的核心矛盾；</li>
+            <li><b>模组厂</b>：丘钛硬-柔-硬替代Z形FPC、信利双软硬板折叠立体摆放、天实精工超薄RFPC开槽嵌芯片（光学高度降150微米、台阶高度降280微米，原文数据），均围绕模组高度与空间；</li>
+            <li><b>板厂/软件降权</b>：珠海杰赛3件为刚挠板制程、上海感图2件为AOI检测算法，打分多在2-3分段，对互连设计直接参考有限；</li>
+            <li><b>传感延伸</b>：爱普生传感器模块族与辰瑞/紫文星指纹模组显示，软硬互连正从摄像模组向光学传感模组横向扩散。</li>
+        </ul>
+    </div>
+
+    <!-- 技术热点 -->
+    <h3>3.3 技术热点分析</h3>
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>🔍</span><h3>子方向分布（基于12件重点专利归纳）</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card"><h4>模组立体堆叠与折叠互连（4件）</h4><p>丘钛硬-柔-硬替代Z形FPC、信利双软硬板弯折区折叠立体摆放元件、和林微纳平面贴装后折弯3D立体电路、天实精工翻转模组信号供电一体化——共同目标是在有限投影面积内换取Z向自由度。</p></div>
+            <div class="knowledge-card"><h4>OIS/致动器互连（4件）</h4><p>华为防抖云台双线路悬丝、华为OIS电机FPC沿基座侧壁布线、LG伊诺特传感器位移式多基板+球体布局、立讯致动器跨壳体布线+弹性悬挂——动态行程内的供电/信号可靠性是共同难点。</p></div>
+            <div class="knowledge-card"><h4>超薄化/嵌入式结构（1件）</h4><p>天实精工11层RFPC开槽嵌感光芯片+支架通孔嵌阻容，原文数据为光学高度降150微米、台阶高度降280微米，代表嵌入式超薄路线。</p></div>
+            <div class="knowledge-card"><h4>可变光圈驱动一体（1件）</h4><p>中蓝光电把驱动线圈一体成型于软硬结合板内，取消空心线圈分立绕线-组装，互连结构直接成为驱动结构。</p></div>
+            <div class="knowledge-card"><h4>接地/散热增强（2件）</h4><p>华硕硬质露铜区导通相机马达壳与下壳抑制串扰、天实精工RFPC通孔+铜片/散热铜件导出感光芯片热量——互连层同时承担EMC与热路径。</p></div>
+        </div>
+    </div>
+
+    <!-- 重点专利 -->
+    <h3>3.4 重点专利详解</h3>
+    <span class="section-tag">第一类 · 领域关键专利</span>
+    <div class="patent-grid">
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=de9cc9fa-8737-4cf8-9700-64b63456fcf9&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=kaLuDPOkcnDOdNOUU%2F%2FcqBl%2BYXr0ELGLK5vNdcJAX8k%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">CN224760303U</a></div>
+            <div class="ptitle">一种摄像模组</div>
+            <div class="pmeta">🏢 昆山丘钛微电子 | 📅 授权</div>
+            <img src="images/CN224760303U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN224760303U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN224760303U_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>硬-柔-硬三段式第一软硬结合板替代Z形FPC，柔性段具弹性直接参与支撑</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>支撑组件和摄像设备整体尺寸较大，无法满足简化结构、缩小设备整体尺寸的需求</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>第一硬板-第一柔性电路板-第二硬板依次连接且电性导通，第一硬板设于镜头组件底部，第二硬板经连接器接外部主板；支撑组件含弹性支撑部和固定部，磁性件+线圈组件驱动镜头运动</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>有效缩小支撑组件和摄像模组尺寸，镜头组件运动稳定性提高，生产良率提升</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=de9cc9fa-8737-4cf8-9700-64b63456fcf9&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=kaLuDPOkcnDOdNOUU%2F%2FcqBl%2BYXr0ELGLK5vNdcJAX8k%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=05e77a48-532f-4b4d-9f46-914c81a2a094&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=IG2GXJfcG12VRKDhRXGsGwCOttCUAIgPCHfE%2F6NaH2Y%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">CN223463067U</a></div>
+            <div class="ptitle">一种紧凑型摄像头模组</div>
+            <div class="pmeta">🏢 信利光电 | 📅 授权</div>
+            <img src="images/CN223463067U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN223463067U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN223463067U_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>两块软硬结合线路板经弯折区折叠，元件主体立体摆放</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>模组内部布线空间不足，难以容纳数量和复杂度增加的元件，小型化轻薄化受限</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>第一/第二软硬结合线路板层叠设置，之间设第一弯折区可折叠；第二弯折区进一步提升空间利用率，减少公母座连接器使用</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>合理利用机壳内部空间、缩小模组体积，降低成本，减少信号传输损耗和干扰，延长使用寿命</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=05e77a48-532f-4b4d-9f46-914c81a2a094&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=IG2GXJfcG12VRKDhRXGsGwCOttCUAIgPCHfE%2F6NaH2Y%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=508ee510-8da2-423f-a7a3-ef6e62d7345b&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=2BubGNXKtEO8Z9VnRELPfrpAHUYgLJQ0%2Fkisv0FTuvI%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">CN121239926B</a></div>
+            <div class="ptitle">一种折叠电路板结构、防抖云台、摄像装置及电子设备</div>
+            <div class="pmeta">🏢 华为终端 | 📅 授权</div>
+            <img src="images/CN121239926B.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN121239926B_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN121239926B_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>折叠电路板双线路悬丝+第一连通部，在云台双轴旋转下兼作结构连接与电连接</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>云台摄像模组柔性电路板尺寸/面积较大，导致摄像装置体积大，难以小型化</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>第一/第二线路悬丝各含固定部-柔性部-连接部，柔性部至少部分沿第三轴弯折延伸；第一支架相对第二支架绕第一轴和第二轴旋转，电流与电信号经悬丝-连通部双向传输</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>第一轴和第二轴方向尺寸较小，实现防抖云台/摄像装置小型化，电连接可靠，增强光学防抖效果</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=508ee510-8da2-423f-a7a3-ef6e62d7345b&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=2BubGNXKtEO8Z9VnRELPfrpAHUYgLJQ0%2Fkisv0FTuvI%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=8aab5a57-660a-43f7-8b07-9815340a801f&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=XeKBveggxInGehfjeDO%2BfBoMchvPS9QkyFyOD8n1nZg%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">IN597626B</a></div>
+            <div class="ptitle">光学图像稳定电动机、相机模块和电子设备</div>
+            <div class="pmeta">🏢 华为技术 | 📅 授权</div>
+            <img src="images/IN597626B.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>移动图像传感器式OIS，柔性电路板沿基座侧壁附着布线，实现X/Y平移+Z滚转三轴稳定</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>传统摄像头模组因庞大棱镜和镜头限制运动与滚转角，图像稳定效果不佳且空间占用大</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>可移动组件含主电路板和图像传感器，柔性电路板一端连接主电路板端面、另一端连接板对板连接器，长度至少一部分附着在基座侧壁面上；驱动组件动子定子驱动可移动组件平移和/或旋转</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>三个方向有效抖动抑制和图像稳定，提高图像质量并减少空间占用</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=8aab5a57-660a-43f7-8b07-9815340a801f&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=XeKBveggxInGehfjeDO%2BfBoMchvPS9QkyFyOD8n1nZg%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=d92b8066-4912-450f-95c9-7ca028655324&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=YT7R%2BuZGWqrQUeK1rLa5sYvS89ZTIupDoOmYeJ3kzTo%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">US12812251B2</a></div>
+            <div class="ptitle">通过移动图像传感器和光学仪器，使相机设备具备OIS功能</div>
+            <div class="pmeta">🏢 LG伊诺特 | 📅 授权</div>
+            <img src="images/US12812251B2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/US12812251B2_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/US12812251B2_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>图像传感器位移与镜头位移同步的OIS，多基板+球体+多线圈非对称布局</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>镜头位移方法导致X轴/Y轴方向长度增加，且镜头移动过程中电线有断开风险</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>移动器带第一磁铁+镜头、定子带第一线圈；第一基板上可动设置第二基板载图像传感器，第二线圈/第二磁铁驱动位移；第二基板延伸部沿光轴与第一基板重叠，其间设置球体；第一至第三线圈在传感器各侧外侧非对称分布</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>减小X/Y向尺寸，防止电线断开，手抖补偿期间保持传感器与镜头对准，图像稳定更精确</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=d92b8066-4912-450f-95c9-7ca028655324&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=YT7R%2BuZGWqrQUeK1rLa5sYvS89ZTIupDoOmYeJ3kzTo%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=ccf05b91-cd39-42dd-a4e4-bb0de232a9a1&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=q%2FwtT6oiNXog0zeC6CYZ2lbfTD62WmJX6AhX3vI0EOE%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">CN223639443U</a></div>
+            <div class="ptitle">一种RFPC软硬结合板、摄像模组及电子设备</div>
+            <div class="pmeta">🏢 重庆天实精工 | 📅 授权</div>
+            <img src="images/CN223639443U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN223639443U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN223639443U_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>11层RFPC软硬结合板中部开槽嵌入感光芯片，阻容等元件嵌入支架通孔</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>现有摄像模组设计导致整体高度增加，影响外观与轻薄化趋势</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>RFPC叠层含油墨层/过孔镀铜层/铜箔层/PP层/覆盖膜层/基材层等11层，中部开设与感光芯片匹配的开槽使芯片至少部分嵌入；电子元件嵌入Bracket支架通孔，优化组件布局</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>降低摄像模组光学高度150微米和台阶高度280微米（原文数据），兼顾超薄要求与强度要求</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=ccf05b91-cd39-42dd-a4e4-bb0de232a9a1&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=q%2FwtT6oiNXog0zeC6CYZ2lbfTD62WmJX6AhX3vI0EOE%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=c709051e-fec3-4e8d-b52e-a39f8d69c929&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=co%2FoxkcH8lMhjwjEKBb5Huf0xgT9%2FBr3%2FBZvo834b68%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">CN223260006U</a></div>
+            <div class="ptitle">可变光圈摄像驱动装置</div>
+            <div class="pmeta">🏢 辽宁中蓝光电 | 📅 授权（保全）</div>
+            <img src="images/CN223260006U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN223260006U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN223260006U_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>驱动线圈一体成型于软硬结合板内，替代空心线圈+电路板分立组装</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>空心线圈单独绕线后组装到电路板再整体装到定子上，组装工艺复杂、公差大，线圈有信赖性脱落风险</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>软硬结合板设于固定载体与底座之间、半包围固定载体，内一体成型驱动线圈，与驱动磁石对应；驱动磁石与旋转载体固定，洛伦兹力带动旋转载体旋转控制光圈叶片</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>组装工艺简单、降低治具数量，提高控制精度，增强稳定性，避免线圈脱落风险，节省空间</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=c709051e-fec3-4e8d-b52e-a39f8d69c929&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=co%2FoxkcH8lMhjwjEKBb5Huf0xgT9%2FBr3%2FBZvo834b68%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=6623a649-4037-49c6-9838-33fa288f8ff9&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=RbIrh8IBfJctj%2Bj1ApG6wVjApeXD%2FMJ3KW%2F843xQFrA%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">CN121665457A</a></div>
+            <div class="ptitle">VCM底座平面贴装后折弯成型的3D立体电路生产方法</div>
+            <div class="pmeta">🏢 苏州和林微纳 | 📅 实质审查</div>
+            <img src="images/CN121665457A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>先平面SMT再自动折弯成型3D立体电路，2D展开图内置折弯补偿与应力优化</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>VCM底座3D立体电路元器件贴装复杂困难，效率低、成本高，难以全自动化</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>S1 按3D结构精密计算生成折弯补偿/应力优化的2D展开图，设计刚性-柔性复合基材与治具；S2 带加强板FPC平面料一次性完成锡膏印刷-厚度检测-微小元器件贴装-回流焊；S3 视觉定位+伺服控制自动折弯成3D结构并机械自锁</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>降低立体表面与侧壁贴装难度，高效流水线作业，提高生产效率、降低不良率与成本</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=6623a649-4037-49c6-9838-33fa288f8ff9&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=RbIrh8IBfJctj%2Bj1ApG6wVjApeXD%2FMJ3KW%2F843xQFrA%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <span class="section-tag">第二类 · 可转化为预研的专利</span>
+    <div class="patent-grid">
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=b332a746-a400-45a6-9eea-3ab37fe2fb88&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=U60ErCwI5HPkfeMW5pq2dRSxHOUpXKrC%2FYqwty9t3%2FA%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">TWM668716U</a></div>
+            <div class="ptitle">电子装置</div>
+            <div class="pmeta">🏢 华硕电脑 | 📅 授权</div>
+            <img src="images/TWM668716U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/TWM668716U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/TWM668716U_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>软硬板硬质露铜区同时导通相机马达导体壳与相机导体下壳，强化接地</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>设备减薄导致相机与相邻组件距离降低，引发串扰且不能牺牲效率</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>软硬结合电路板设于相机马达导体壳下方并导通于其，板面外露于下表面的硬质露铜区；相机导体下壳设于软硬板下方并导通于该硬质露铜区</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>有效减少相机信号与相邻组件（如天线）之间的串扰，保持紧凑尺寸与性能</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>模组区"露铜直连上下壳体"的接地方案，可迁移到摄像模组-中框接地链设计，抑制相机与天线/射频的串扰</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=b332a746-a400-45a6-9eea-3ab37fe2fb88&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=U60ErCwI5HPkfeMW5pq2dRSxHOUpXKrC%2FYqwty9t3%2FA%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=638d9fb6-8278-4343-aa80-12b026d6b485&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=%2FFnu2FpGXhRDzW4rl4mdXKGERckMdY95bLGWV6zkU2U%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">US20260323146A1</a></div>
+            <div class="ptitle">相机组件</div>
+            <div class="pmeta">🏢 立讯智造 | 📅 实质审查</div>
+            <img src="images/US20260323146A1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/US20260323146A1_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/US20260323146A1_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>连接器构件跨壳体两侧布线给线圈供电，配合弹性悬挂、止挡与局部加强层</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>相机组件需多次主动对准、组装复杂精度要求高，光线进入被顶盖孔阻挡需更大孔径</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>载物模块滑装于壳体中央开口承载镜头，磁铁/线圈实现自动对焦；驱动电路位于壳体第二侧面，连接器构件从靠近第一侧面区域延伸至第二侧面区域，含导体将电流从驱动电路传至线圈；弹性部件悬挂镜头安装座，止挡部件限位，第一加强层避空弹性部防干涉</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>简化装配、减少体积、提高精度，同时保持光线进入，提高生产效率与产品质量</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>"跨壳体折弯布线+弹性悬挂"的致动器互连，可用于模组致动器与主板异面供电预研，减少主动对准工序</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=638d9fb6-8278-4343-aa80-12b026d6b485&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=%2FFnu2FpGXhRDzW4rl4mdXKGERckMdY95bLGWV6zkU2U%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=ae806d44-bc7c-49c0-a489-fcd4e05cec10&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=uoyjpGgxacCY0e7%2Bul7HUEIaE3fK63JqncUklK%2BQ5dU%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">CN120264146A</a></div>
+            <div class="ptitle">一种智慧翻转摄像模组及电子设备</div>
+            <div class="pmeta">🏢 重庆天实精工 | 📅 实质审查</div>
+            <img src="images/CN120264146A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN120264146A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN120264146A_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>压电驱动翻转摄像模组，信号与供电组件跨转动界面为驱动与感知单元供电传讯</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>智慧学习平板摄像模组高畸变影响自动批改准确率，双模组叠加方案成本高、空间占用大、能耗高</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>摄像模组本体经转轴相对底座转动，压电驱动组件通电驱转动、断电提供保持位置的摩擦力；位置感知组件检测当前位置；信号与供电组件分别连接压电驱动组件和位置感知组件</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>有效降低畸变率、提高自动批改准确率，降低成本与空间占用、减少能耗、延长续航，符合轻薄化设计</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>转动模组的"软硬板+信号供电一体化"互连，可借鉴到翻转/滑出式摄像模组的动态供电与信号传输设计</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=ae806d44-bc7c-49c0-a489-fcd4e05cec10&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=uoyjpGgxacCY0e7%2Bul7HUEIaE3fK63JqncUklK%2BQ5dU%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=184b80f9-a341-4224-862a-c9b3ded98e8c&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=7CBfOMWoB1B4wsWTDQQ173kp6HSlVRJudHosWejmXqA%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">CN222655214U</a></div>
+            <div class="ptitle">一种新型摄像头模组热传递结构、摄像头模组及移动终端</div>
+            <div class="pmeta">🏢 重庆天实精工 | 📅 授权</div>
+            <img src="images/CN222655214U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN222655214U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN222655214U_3.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>RFPC背面铜片+通孔+散热铜件连接部直连感光芯片底部导热</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>现有摄像模组散热结构效果不理想，导致解析下降、噪点增多及图像失真</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>RFPC软硬结合板背面设铜片，板上对位设至少一个第一通孔；散热铜件向下延伸第一连接部和/或铜片向上延伸第二连接部经通孔相接触；散热铜件与感光芯片底面直接接触</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>快速导出感光芯片底部热量，降低模组温度，提升散热效率，长时间工作性能稳定</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>"RFPC通孔+铜片/铜件搭接"的热-电协同路径，可为高像素模组散热叠层与主散热通道设计提供参考</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=184b80f9-a341-4224-862a-c9b3ded98e8c&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=7CBfOMWoB1B4wsWTDQQ173kp6HSlVRJudHosWejmXqA%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <!-- 小结 -->
+    <h3>3.5 本章小结</h3>
+    <div class="highlight-box">
+        <ol>
+            <li><b>架构迁移</b>：硬-柔-硬RFPC直接替代Z形FPC（丘钛），柔性段兼作弹性支撑/悬丝，软硬板从互连件升级为模组结构件；</li>
+            <li><b>动态互连</b>：华为双线路悬丝云台、OIS电机FPC基座侧壁布线、LG传感器位移多基板+球体布局——多轴行程内的供电/信号可靠性是最高价值攻防点；</li>
+            <li><b>超薄极限</b>：天实精工11层RFPC开槽嵌感光芯片（光学高度降150微米、台阶高度降280微米，原文数据），和林微纳平面贴装后折弯3D立体电路，向Z向与制程两头要空间；</li>
+            <li><b>功能一体化</b>：中蓝光电线圈一体成型于软硬板、华硕硬质露铜接地抑制串扰、天实精工通孔铜片导热——互连层同时承担驱动、EMC与热路径；</li>
+            <li><b>布局建议</b>：重点跟踪模组厂/终端厂结构专利（丘钛、信利、华为、天实精工），板厂制程已降权；预研锁定悬丝式动态互连、嵌入式超薄RFPC、模组接地/散热一体化三条可转化路径。</li>
+        </ol>
+    </div>
+</div>
+<div class="chapter" id="ch4">
+    <h2>四、显示与转轴区互连结构 专利分析</h2>
+    <p class="chapter-intro">本章聚焦折叠/直板终端的显示模组、触控与转轴区互连结构：转轴区信号与供电如何跨轴传输、铰链区弯折寿命如何保证、屏幕邦定与触控互连如何换厚度。检索命中191件（2024-2026年申请），去重后11件高相关，重点呈现8件专利——转轴互连路线（导电部接触/贯穿焊接）与显示轻薄化互连是两条最活跃主线，且结构定义权高度集中在荣耀、三星等终端厂商。注：本报告聚焦互连结构本身，折叠屏整机结构另有专题报告。</p>
+
+    <!-- 知识加油站 -->
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>📚</span><h3>知识加油站：转轴区 × 显示互连</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>转轴区互连的特殊性</h4>
+                <ul>
+                    <li><b>动态弯折</b>：整机唯一长期处于反复弯折/转动的互连区，寿命以万次计，弯矩集中于铰链边界</li>
+                    <li><b>信号/供电跨轴</b>：显示/触控/射频/充电回路都要跨轴传输，线宽与供电能力互相挤压</li>
+                    <li><b>空间让位</b>：穿轴线缆与铰链机构、散热、电池抢空间，宽度每减一分都是机构自由度</li>
+                    <li><b>热-电耦合</b>：充电大电流经转轴区，温升直接落在用户握持面</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>跨轴互连三条路线</h4>
+                <div class="table-scroll">
+                <table class="data-table">
+                    <tr><th>路线</th><th>穿轴FPC</th><th>导电部接触</th><th>贯穿焊接</th></tr>
+                    <tr><td>代表</td><td>传统折叠方案</td><td>荣耀 CN122014736A</td><td>荣耀 CN122847861A</td></tr>
+                    <tr><td>信号路径</td><td>FPC整根穿轴</td><td>摆臂-基座导电部活动接触</td><td>FPC贯穿转轴区+激光焊接多板</td></tr>
+                    <tr><td>空间影响</td><td>占轴宽大</td><td>减FPC宽度，增强结构</td><td>减转接次数与连接厚度</td></tr>
+                    <tr><td>可靠性</td><td>动态弯折寿命瓶颈</td><td>接触磨损/接触电阻</td><td>焊接可拆卸、热阻低</td></tr>
+                </table>
+                </div>
+            </div>
+            <div class="knowledge-card">
+                <h4>屏幕邦定/触控互连轻薄化</h4>
+                <ul>
+                    <li><b>邦定部弯折</b>：屏体显示部-弯折部-邦定部折回层叠，驱动IC与PCB背离屏体布局</li>
+                    <li><b>双PCB分置</b>：高低元器件拆分到不同PCB，单板可压缩厚度（维信诺路线）</li>
+                    <li><b>去PCB化</b>：触控电极+连接板直接布于盖板表面，省掉PCB与胶层（荣耀路线）</li>
+                    <li><b>单FPC直连</b>：显示模组与主板之间只留一根FPC、贴片替代板对板连接器（近眼显示路线）</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>可借鉴方向（互连设计视角）</h4>
+                <ul>
+                    <li>跨轴信号分流：部分走导电部接触、缩减穿轴FPC宽度，释放铰链设计空间</li>
+                    <li>电连接区背离屏幕侧布置+激光焊接，兼顾减厚、散热距离与可维修</li>
+                    <li>铰链区弯折寿命从材料面解：异质表面处理复合膜（软蚀刻/氧化物分区）</li>
+                    <li>混压工艺分区固化：纯胶保弯折、半固化片填埋孔——对口FRCC软硬结合板预研</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检索概况 -->
+    <h3>4.1 检索概况</h3>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">191</div><div class="stat-label">检索命中专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">11</div><div class="stat-label">高相关（≥4分，跨章去重后）</div></div>
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">本章重点专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">2024-2026</div><div class="stat-label">申请日分布 65/79/47</div></div>
+    </div>
+    <div class="highlight-box">
+        <h4>📌 本章概况速览</h4>
+        <ul>
+            <li><b>TOP3 申请人</b>：佛山华道超精（8件）、哈尔滨工业大学（5件）、荣耀（4件）——注意前两名为"刚柔/折叠"关键词噪声（运动平台、折展机构），有效申请量以荣耀/三星等终端厂商为主</li>
+            <li><b>技术热点关键词</b>：转轴跨轴互连、导电部接触、贯穿焊接、铰链弯折寿命、复合膜表面处理、显示邦定减薄、单FPC直连、触控去PCB</li>
+            <li><b>一句话小结</b>：转轴互连专利高度集中在荣耀/三星等终端厂商——荣耀以两件结构专利定义跨轴互连路线，三星以复合膜材料专利守住铰链区寿命。</li>
+        </ul>
+    </div>
+
+    <!-- TOP申请人 -->
+    <h3>4.2 TOP申请人分析</h3>
+    <div class="chart-container"><canvas id="ch4_applicantsChart"></canvas></div>
+    <div class="table-scroll">
+    <table class="data-table">
+        <tr><th>排名</th><th>申请人（归一化）</th><th>申请量（件）</th><th>布局特征</th></tr>
+        <tr><td>1</td><td>佛山华道超精</td><td>8</td><td>差动运动平台/刚柔耦合机构，检索噪声</td></tr>
+        <tr><td>2</td><td>哈尔滨工业大学</td><td>5</td><td>可折叠翼/折展机构，检索噪声</td></tr>
+        <tr><td>3</td><td>荣耀</td><td>4</td><td>转轴导电部、贯穿焊接、触控减薄（3件≥4分）</td></tr>
+        <tr><td>4</td><td>深圳减字科技</td><td>3</td><td>可折叠行李箱，检索噪声</td></tr>
+        <tr><td>5</td><td>ULTRAHUMAN</td><td>2</td><td>可穿戴健康设备，检索噪声</td></tr>
+        <tr><td>6</td><td>广州大学</td><td>2</td><td>柔性涂层/机器人，仅涂层1件弱相关</td></tr>
+        <tr><td>7</td><td>信利光电</td><td>2</td><td>显示/摄像模组软硬板互连</td></tr>
+        <tr><td>8</td><td>斯纳普</td><td>2</td><td>堆叠解耦动态弯折（同族归第2章）</td></tr>
+    </table>
+    </div>
+    <div class="highlight-box">
+        <h4>💡 洞察：全量噪声大，有效专利聚终端</h4>
+        <ul>
+            <li>TOP3 中仅荣耀是有效申请人：华道超精/哈工大的"刚柔"命中的是运动平台与折展机构，与显示转轴互连无关；</li>
+            <li>真正在做转轴互连结构的是终端厂：荣耀连出转轴导电部、FPC贯穿焊接、触控去PCB三件，三星则在铰链区复合膜上布局；</li>
+            <li>检索口径提醒：191件中≥4分仅17件，跨章去重后11件，后续迭代检索建议叠加"转轴/铰链/邦定/显示模组"语境词过滤噪声。</li>
+        </ul>
+    </div>
+
+    <!-- 技术热点 -->
+    <h3>4.3 技术热点分析</h3>
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>🔍</span><h3>子方向分布（基于本章8件重点专利）</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card"><h4>转轴区信号/供电互连（2件）</h4><p>荣耀双路线：导电部活动接触替代部分穿轴FPC；FPC贯穿转轴区+激光焊接连接多板——分别从宽度与转接次数上给铰链让空间。</p></div>
+            <div class="knowledge-card"><h4>铰链区弯折寿命（1件）</h4><p>三星复合膜：金属薄膜层软蚀刻区+氧化物处理区异质表面，粗糙度分区设计兼顾粘附与弯折，材料面解铰链裂纹。</p></div>
+            <div class="knowledge-card"><h4>显示模组轻薄邦定（1件）</h4><p>维信诺双PCB分置：高元器件避让屏体，第一/第二PCB均可减厚，邦定部弯折互连直接换整机厚度。</p></div>
+            <div class="knowledge-card"><h4>近眼显示单FPC直连（1件）</h4><p>比特幻境：显示模组与主板之间只设一根FPC、贴片替代板对板连接器，容纳腔按人眼方向减尺寸。</p></div>
+            <div class="knowledge-card"><h4>触控/显示互连轻薄化（2件）</h4><p>荣耀触控板取消PCB与胶层、连接板直布盖板；LG显示电路板模块分段制造+热键合，刚挠FPC+电缆简化母板。</p></div>
+            <div class="knowledge-card"><h4>挠性区混压工艺（1件）</h4><p>弘信纯胶与半固化片同层混压：刚性区填埋孔、挠性区保弯折，直接对口FRCC软硬结合板预研工艺命题。</p></div>
+        </div>
+    </div>
+
+    <!-- 重点专利 -->
+    <h3>4.4 重点专利详解</h3>
+    <span class="section-tag">第一类 · 领域关键专利</span>
+    <div class="patent-grid">
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=fabdb63d-8082-4fe6-8172-60feb5422956&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=Kt90NfY8bk98Lscu1PSamgGnILAoao5%2FdHKoLKnXwh0%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">CN122014736A</a></div>
+            <div class="ptitle">转轴机构及电子设备</div>
+            <div class="pmeta">🏢 荣耀终端 | 📅 实质审查</div>
+            <img src="images/CN122014736A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN122014736A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>摆臂与基座转动连接处设第一/第二导电部活动接触，替代部分或全部穿轴FPC信号传输</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>穿轴柔性电路板占用转轴机构空间多，影响转轴设计与结构强度</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>第一连接部安装第一导电部、基座安装第二导电部，摆臂转动过程中两导电部保持接触，减小穿轴FPC宽度</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>减少FPC对转轴机构的空间占用，保证转轴结构稳定性与强度，确保电信号稳定传输</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=fabdb63d-8082-4fe6-8172-60feb5422956&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=Kt90NfY8bk98Lscu1PSamgGnILAoao5%2FdHKoLKnXwh0%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=98f6fdc3-7c3f-4f02-9cb3-f1f1869a317a&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=%2F%2BC59Tklofrb3Yu7u9PESqGX272XbtVQyKCJGYVktJM%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">CN122847861A</a></div>
+            <div class="ptitle">终端装置</div>
+            <div class="pmeta">🏢 荣耀终端 | 📅 公开</div>
+            <img src="images/CN122847861A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN122847861A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>FPC贯穿转轴区连接各折叠区电路板，导电体以激光焊接形成，电连接区置于背离屏幕一侧</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>折叠终端充电过程中热量集中影响用户体验，轻薄化设计下更明显</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>每一折叠区设电路板与电池，柔性电路板贯穿转轴区连接至少两块电路板，激光焊接减小转接次数与电阻</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>增加用户与热源距离、降低感受温度；利于FPC拆卸；提升射频信号质量与线路布局面积</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=98f6fdc3-7c3f-4f02-9cb3-f1f1869a317a&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=%2F%2BC59Tklofrb3Yu7u9PESqGX272XbtVQyKCJGYVktJM%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=12bbf49e-0973-47f1-bce1-0375cab407de&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=WFAQ%2FHwtYpcc4IuKGyHdxSIqRg2QdPbxpIPgVVeFB3M%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">US20250113442A1</a></div>
+            <div class="ptitle">复合膜、刚挠性印刷电路板以及包括该复合膜的电子设备</div>
+            <div class="pmeta">🏢 三星电子 | 📅 实质审查</div>
+            <img src="images/US20250113442A1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/US20250113442A1_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>复合膜双面金属薄膜层设软蚀刻处理区与氧化物表面处理区，异质表面处理、粗糙度不同</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>RFPCB氧化物表面处理导致弯曲寿命与粘附下降，铰链区反复弯折产生裂缝与产品缺陷</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>基膜层+第一/第二金属薄膜层，软蚀刻区与氧化物处理区表面粗糙度不同，分别适配RFPCB柔性区与刚性区</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>改善铰链区RFPCB弯曲寿命与粘附，稳定反复弯折结构、减少裂纹形成</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=12bbf49e-0973-47f1-bce1-0375cab407de&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=WFAQ%2FHwtYpcc4IuKGyHdxSIqRg2QdPbxpIPgVVeFB3M%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=34755acc-9448-4f83-b62b-7f9c3815d2a7&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=Byp8GsSI1%2F7ouIz5WHl3Yp806eNthPc1h5FCi1lA0eA%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">CN123016798A</a></div>
+            <div class="ptitle">显示模组及显示装置</div>
+            <div class="pmeta">🏢 合肥维信诺 | 📅 实质审查</div>
+            <img src="images/CN123016798A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN123016798A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>元器件与PCB分置双PCB——较高元器件置于不与屏体接触的第二PCB，第一/第二PCB可压缩厚度</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>现有AMOLED显示屏厚度较大，难以满足轻薄化需求</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>屏体含显示部-弯折部-邦定部；第一PCB设于显示部远离盖板侧与邦定部电连接，第二PCB与第一PCB电连接且高元器件设于其上</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>有效降低显示模组整体厚度，布线空间更宽裕，提升显示模组性能</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=34755acc-9448-4f83-b62b-7f9c3815d2a7&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=Byp8GsSI1%2F7ouIz5WHl3Yp806eNthPc1h5FCi1lA0eA%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=3214eb94-3f87-4c4e-b0b5-44a64f25c330&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=Z9P%2B3LeIEE7ZmCOfUHCiFpSUD205Vkmxn4FKgf4KYJg%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">CN121008407A</a></div>
+            <div class="ptitle">近眼显示装置</div>
+            <div class="pmeta">🏢 深圳比特幻境 | 📅 实质审查</div>
+            <img src="images/CN121008407A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN121008407A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>显示模组与主板之间仅设一根柔性电路板，贴片连接替代板对板连接器</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>近眼显示装置显示模组-FPC-主板连接复杂，体积大重量重，难以与传统眼镜形态匹配</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>单FPC一端接容纳腔内显示模组、一端接镜腿内主板，容纳腔内电路板支架固定元器件、减少元器件种类</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>减小容纳腔人眼观看方向尺寸，降低装置重量与功耗，更贴近传统眼镜形态</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=3214eb94-3f87-4c4e-b0b5-44a64f25c330&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=Z9P%2B3LeIEE7ZmCOfUHCiFpSUD205Vkmxn4FKgf4KYJg%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <span class="section-tag">第二类 · 可转化为预研的专利</span>
+    <div class="patent-grid">
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=1e5bf46e-59b3-4d5f-b2ec-28195112f9b7&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=CqW8UMldWLmSk84k61zCi3beS6OZlvsylts1Lzl5OjY%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">CN122691473A</a></div>
+            <div class="ptitle">触控板及电子设备</div>
+            <div class="pmeta">🏢 荣耀终端 | 📅 实质审查</div>
+            <img src="images/CN122691473A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN122691473A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>取消印刷电路板与粘结层，触控电极/连接板/功能模块并列设于盖板第一表面</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>现有触控板厚度较厚，影响电子设备轻薄化设计</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>触控电极与功能模块分别经连接模块与连接板电连接，处理模块设于连接板背离第一表面一侧</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>降低触控板厚度，有利于电子设备轻薄化，可增加电池厚度与容量</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>触控区"去PCB化"互连——表面电极+连接板替代PCB+胶层堆叠，可评估触控模组/窄边框场景的减薄互连方案</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=1e5bf46e-59b3-4d5f-b2ec-28195112f9b7&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=CqW8UMldWLmSk84k61zCi3beS6OZlvsylts1Lzl5OjY%3D&expire=94608000&date=20261204T085240Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=8067bdb7-e2a6-48c0-ad00-13a61019a4af&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=%2F1KMO%2BHbDULKczKFzjPWUlQP3uZmaaFuHBz03Nx9kZ8%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">KR1020250124284A</a></div>
+            <div class="ptitle">显示器用电路板模块、包括该模块的显示装置及其制造方法</div>
+            <div class="pmeta">🏢 LG显示器 | 📅 授权</div>
+            <img src="images/KR1020250124284A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/KR1020250124284A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>柔性印刷电路板（含刚性部分/柔性部分）、刚性PCB、FPC电缆分基板制造再组合，简化母板结构</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>显示电路板模块空间利用率低，母板结构复杂</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>柔性基膜含与刚性部分重叠的第一区域及突出的第二区域，分区焊盘经柔性印刷电路电缆与热键合连接面板/刚性PCB</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>单独制造提升效率与灵活性，更有效利用基板内空间</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>显示驱动互连"分段制造+热键合"模块化思路，可用于显示/触控模组多板互连的拆分与独立制程设计</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=8067bdb7-e2a6-48c0-ad00-13a61019a4af&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=%2F1KMO%2BHbDULKczKFzjPWUlQP3uZmaaFuHBz03Nx9kZ8%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=8de3253b-10c9-4a1f-acf1-8eb3c1ec4179&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=87ZzksR0cPrZ4oTVWOJaIXDOpePgK5289KyxvZyIV48%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">CN121751485A</a></div>
+            <div class="ptitle">一种纯胶与半固化片同层混压刚挠结合板及其制备方法</div>
+            <div class="pmeta">🏢 江西弘信柔性电子 | 📅 实质审查</div>
+            <img src="images/CN121751485A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>半固化层设混合层——刚性区为半固化部（高流动填孔），其余部分为纯胶部（保弯折）</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>次外层埋孔设计中，半固化片粘合使挠性区丧失弯折性能，纯胶粘合则刚性区埋孔填充不足、SMT高温下易爆板</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>挠性基材与半固化层交替叠加，混合层按刚性区/挠性区分区用料，结合层间设计避免层间分离</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>埋孔充分填充、避免SMT高温爆板，满足折叠设备反复弯折需求，提升可靠性与使用寿命</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>FRCC预研直接对口——纯胶+半固化片同层混压分区固化，正是FRCC替代FOP/POF要解决的"填孔与弯折"矛盾，可借鉴其混叠构与层压制程思路，后续跟进其剥离力/弯折寿命实测数据</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=8de3253b-10c9-4a1f-acf1-8eb3c1ec4179&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=87ZzksR0cPrZ4oTVWOJaIXDOpePgK5289KyxvZyIV48%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <!-- 小结 -->
+    <h3>4.5 本章小结</h3>
+    <div class="highlight-box">
+        <ol>
+            <li><b>跨轴双路线</b>：荣耀以"导电部接触替代部分穿轴FPC"和"FPC贯穿转轴区+激光焊接"两条路线分别压减轴宽与转接厚度，转轴互连结构定义权在终端厂；</li>
+            <li><b>寿命在材料面</b>：三星复合膜以软蚀刻/氧化物异质表面处理兼顾粘附与弯折寿命，铰链区可靠性从结构补偿转向材料分区设计；</li>
+            <li><b>显示轻薄化换厚度</b>：维信诺双PCB分置、荣耀触控去PCB、比特幻境单FPC直连，三条路径都以互连结构直接换整机厚度；</li>
+            <li><b>工艺储备</b>：弘信纯胶+半固化片同层混压解决填孔与弯折矛盾，是FRCC软硬结合板预研的直接工艺参照；</li>
+            <li><b>布局建议</b>：重点跟踪转轴互连（导电部/焊接）、显示减薄互连、混压工艺三条转化路径，荣耀与三星为首要对标。</li>
+        </ol>
+    </div>
+</div>
+<div class="chapter" id="ch5">
+    <h2>五、电源与无线充电系统互连 专利分析</h2>
+    <p class="chapter-intro">本章聚焦电源与无线充电系统的互连结构：电池极耳-保护板-主板之间的软硬一体连接、BMS多层采集互连、无线充电线圈与电路板一体化、穿戴设备供电仓布局。检索命中124件（2024-2026年申请），筛选后重点呈现8件专利——电池厂（冠宇/欣旺达/欣威）以"释放电池空间"为核心叙事，无线充线圈异形化与穿戴供电布局是两条活跃支线。本章只收互连/连接结构，电池本体材料（电芯材料、电解液等）不在此范围，检索中约55件电池材料噪声已排除。</p>
+
+    <!-- 知识加油站 -->
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>📚</span><h3>知识加油站：电源与无线充电系统互连</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>电池/充电系统互连演进</h4>
+                <ul>
+                    <li>1.0 时代：镍片/导线焊接极耳，保护板独立、线束转接，占用空间大</li>
+                    <li>2.0 时代：FPC 替代导线，保护板（PCB）+ FPC 采集板分体连接</li>
+                    <li>3.0 时代：软硬结合板集成保护芯片与极耳焊盘，板件兼作结构件，转接点趋零</li>
+                    <li>前沿：BMS 多层 FPC 采集板与主控板胶接一体；无线充线圈分区绕制 + 连接电路板组件化</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>快充大电流与轻薄化的矛盾</h4>
+                <ul>
+                    <li><b>载流 vs 厚度</b>：快充功率提升要求载流截面，与轻薄化直接冲突</li>
+                    <li><b>空间争夺</b>：电路板平铺挤占电芯空间，容量被迫让步</li>
+                    <li><b>路径损耗</b>：极耳→保护板→主板的转接点越多，电阻与温升越大</li>
+                    <li><b>解法</b>：软硬板层叠/错位布件释放空间，集成化缩短载流路径</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>无线充线圈与 FPC 一体化</h4>
+                <ul>
+                    <li>充电效率由线圈面积决定，但终端内部空间形状不规则</li>
+                    <li>分区绕制：宽而薄区 + 窄而厚区互补，适配异形空间且不牺牲面积</li>
+                    <li>线圈 + 连接电路板一体化组件，减少引出线与组装公差</li>
+                    <li>隔磁片/屏蔽层与软硬板集成是配套命题，直接影响效率与温升</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>方案对比</h4>
+                <div class="table-scroll">
+                <table class="data-table">
+                    <tr><th>维度</th><th>导线+独立保护板</th><th>FPC 分体式</th><th>软硬一体集成</th></tr>
+                    <tr><td>占用空间</td><td>大，线束+板件堆叠</td><td>中，FPC 薄但板件独立</td><td>小，层叠/集成释放电芯空间</td></tr>
+                    <tr><td>载流与损耗</td><td>转接点多，损耗大</td><td>路径缩短</td><td>路径最短，转接点趋零</td></tr>
+                    <tr><td>组装工序</td><td>多，线束焊接</td><td>中，插接/焊接</td><td>少，一体成型</td></tr>
+                    <tr><td>可靠性</td><td>焊点/线束松动风险</td><td>插接件松动风险</td><td>一体互连，结合力是关键</td></tr>
+                    <tr><td>可维修性</td><td>易更换</td><td>可插拔</td><td>需焊接或快拆触点补偿</td></tr>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检索概况 -->
+    <h3>5.1 检索概况</h3>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">124</div><div class="stat-label">检索命中专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">高相关（≥4分，跨章去重后）</div></div>
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">本章重点专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">2024-2026</div><div class="stat-label">申请日分布 29/62/33</div></div>
+    </div>
+    <div class="highlight-box">
+        <h4>📌 本章概况速览</h4>
+        <ul>
+            <li><b>TOP申请人高度分散</b>：佳能、南京航空航天大学、昆山联滔电子、荣耀、OPPO 各2件——无霸主，格局未定</li>
+            <li><b>技术热点</b>：电池连接软硬板空间释放、保护芯片/BMS集成、无线充线圈异形化一体化、穿戴供电仓布局</li>
+            <li><b>一句话小结</b>：电池连接软硬板"释放电池空间"是共同叙事。</li>
+        </ul>
+    </div>
+
+    <!-- TOP申请人 -->
+    <h3>5.2 TOP申请人分析</h3>
+    <div class="chart-container"><canvas id="ch5_applicantsChart"></canvas></div>
+    <div class="table-scroll">
+    <table class="data-table">
+        <tr><th>排名</th><th>申请人（归一化）</th><th>申请量（件）</th><th>与本章重点的关系</th></tr>
+        <tr><td>1</td><td>佳能</td><td>2</td><td>全量命中2件，未入选重点</td></tr>
+        <tr><td>2</td><td>南京航空航天大学</td><td>2</td><td>全量命中2件，未入选重点</td></tr>
+        <tr><td>3</td><td>昆山联滔电子</td><td>2</td><td>无线充线圈分区绕制族入选第一类重点</td></tr>
+        <tr><td>4</td><td>荣耀</td><td>2</td><td>全量命中2件，未入选重点</td></tr>
+        <tr><td>5</td><td>OPPO</td><td>2</td><td>全量命中2件，未入选重点</td></tr>
+        <tr><td>6</td><td>东南大学</td><td>2</td><td>全量命中2件，未入选重点</td></tr>
+        <tr><td>7</td><td>福州大学</td><td>2</td><td>全量命中2件，未入选重点</td></tr>
+        <tr><td>8</td><td>广东工业大学</td><td>2</td><td>全量命中2件，未入选重点</td></tr>
+    </table>
+    </div>
+    <div class="highlight-box">
+        <h4>💡 洞察：格局未定，正是布局窗口期</h4>
+        <ul>
+            <li>申请高度分散无霸主：TOP申请人各仅2件（佳能/南航/联滔/荣耀/OPPO），头部集中度远低于整机堆叠章节，是结构专利布局的窗口期；</li>
+            <li>电池厂与终端厂同台竞争：冠宇、欣旺达、欣威、硅翔等电池/BMS产业链与荣耀、OPPO等终端厂在同一主题上并行申请，话语权仍在形成中；</li>
+            <li>入选重点8件中7件来自电池、连接器、消费电子产业链（冠宇/欣旺达/欣威/联滔/信利/康通/硅翔/舟海），终端厂可从"释放电池空间"叙事切入反向布局。</li>
+        </ul>
+    </div>
+
+    <!-- 技术热点 -->
+    <h3>5.3 技术热点分析</h3>
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>🔍</span><h3>子方向分布（基于8件重点专利）</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card"><h4>电池连接软硬板（3件）</h4><p>冠宇主控板/连接板沿电池长度层叠、欣旺达软硬板+双FPC叠置错位布件、舟海软硬板弯折贴附环形电芯——目标都是释放电芯空间、压缩组件厚度。</p></div>
+            <div class="knowledge-card"><h4>保护板/BMS集成（2件）</h4><p>欣威保护芯片直接集成于软硬板并兼作极耳焊盘、硅翔BMS多层FPC采集板胶接主控板并前置从控芯片——"独立板+线束"走向一体集成。</p></div>
+            <div class="knowledge-card"><h4>无线充线圈一体化（1件）</h4><p>联滔线圈分区绕制（宽薄区+窄厚区互补）适配异形空间，并配连接电路板组件化引出，兼顾面积与充电效率。</p></div>
+            <div class="knowledge-card"><h4>穿戴供电布局（2件）</h4><p>康通主机壳中央电池仓+两侧软硬板+快拆触点、信利光感/充电/触控引脚一体集成于软硬板——服务穿戴轻薄与多功能集成。</p></div>
+        </div>
+    </div>
+
+    <!-- 重点专利 -->
+    <h3>5.4 重点专利详解</h3>
+    <span class="section-tag">第一类 · 领域关键专利</span>
+    <div class="patent-grid">
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=70458292-8334-47d6-905a-e69db95ec9d7&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=%2FCVp14REVmwlp6JgSedReDl9mM7tRiqoIsHXqlvKTG4%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">CN121709874A</a></div>
+            <div class="ptitle">电池及用电设备</div>
+            <div class="pmeta">🏢 珠海冠宇电源 | 📅 实质审查</div>
+            <img src="images/CN121709874A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN121709874A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>软硬结合板主控板与连接板沿电池长度方向层叠竖立布置，柔性板互连实现三维灵活布线</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>轻薄化使整机内部空间被极度压缩，难以兼顾续航的更高要求</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>连接板位于电芯与主控板之间、连接极耳与主控板，主控板与连接板尺寸均不大于电池尺寸，竖立布局不额外增加电池厚度</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>不改变电池整体尺寸的前提下提升空间利用率与电池容量，简化电气连接，增强电池安全性与可靠性</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=70458292-8334-47d6-905a-e69db95ec9d7&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=%2FCVp14REVmwlp6JgSedReDl9mM7tRiqoIsHXqlvKTG4%3D&expire=94608000&date=20261204T085048Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=785bfd13-d70b-4220-8959-e0d0a8aaf195&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=aKiYGkBTgIJlax2rDs%2FsXWVAfem4Cyl4PYa7rwf15b8%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">CN222814637U</a></div>
+            <div class="ptitle">电路板组件、电池组件以及电子设备</div>
+            <div class="pmeta">🏢 欣旺达电子 | 📅 授权</div>
+            <img src="images/CN222814637U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN222814637U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>软硬结合电路板与第二柔性电路板部分叠置连接，电子元件错位布放避开叠置区，整体减薄</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>电路板组件厚度大，焊接多个元件时高度差推高组件厚度，难满足轻薄化需求</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>硬质电路板经侧壁面引出第一柔性电路板，与第二柔性电路板叠置连接；第一/第二电子元件分设于硬质电路板与叠置区以外的第二柔性电路板</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>有效降低电路板组件厚度，满足轻薄化要求，提高元件抗应力能力与可靠性</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=785bfd13-d70b-4220-8959-e0d0a8aaf195&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=aKiYGkBTgIJlax2rDs%2FsXWVAfem4Cyl4PYa7rwf15b8%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=d6edf435-c5fc-4a69-874d-44756c2f4f6c&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=W%2FP%2BGY%2FeLqOF%2BQyfVEIMipm7Li%2FjNF6JlD3ZK871m08%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">CN224067694U</a></div>
+            <div class="ptitle">电池保护板组件、电池及电子设备</div>
+            <div class="pmeta">🏢 浙江欣威电子 | 📅 授权</div>
+            <img src="images/CN224067694U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>软硬结合板兼作保护芯片安装载体与极耳焊盘，保护板减薄减件</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>电池保护板占用空间大，不利于增加电池容量和整机小型化</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>板主体第一表面电连接电池保护芯片，第二表面设极耳焊盘与电芯极耳电连接，连接器设置于第一或第二表面与主板相连</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>减少堆叠零件数量，有效减小保护板组件厚度与体积，腾出空间布设电芯增加容量，利于整机小型化</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=d6edf435-c5fc-4a69-874d-44756c2f4f6c&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=W%2FP%2BGY%2FeLqOF%2BQyfVEIMipm7Li%2FjNF6JlD3ZK871m08%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=ce9b9514-bb1d-4091-9303-732d595da432&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=O35TDadorSVUjTN2uq56Q5OjEzOU6jbJYhO2pa11CAM%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">TW202632842A</a><span style="color:var(--text-sub)">（同族合并：CN222867419U，一案双申）</span></div>
+            <div class="ptitle">无线电能传输线圈、线圈组件和电子设备</div>
+            <div class="pmeta">🏢 昆山联滔电子 | 📅 实质审查（同族CN222867419U已授权）</div>
+            <img src="images/TW202632842A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/TW202632842A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>连续绕制线圈沿周向分区段采用不同绕制方式，厚/宽互补适配异形空间</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>电子设备微型化限制线圈安装空间，缩小线圈面积又影响充电效率</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>第一区段宽而薄、第二区段窄而厚（第二最大厚度大于第一、第二宽度小于第一），线圈组件配连接电路板分别连接导线内端部与外端部</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>线圈尺寸可调以适应设备内空间形状，不过多缩小线圈面积，保证无线充电功率与效率</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=ce9b9514-bb1d-4091-9303-732d595da432&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=O35TDadorSVUjTN2uq56Q5OjEzOU6jbJYhO2pa11CAM%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=f7b23d9b-1862-4ef8-aafd-85cf77533c7b&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=LILS0vPcR1GN3fwi31aNG0FeKUnK3oKWQIzco%2FDaTTg%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">CN222996758U</a></div>
+            <div class="ptitle">一种带光感、充电及触控功能的软硬结合线路板</div>
+            <div class="pmeta">🏢 信利光电 | 📅 授权</div>
+            <img src="images/CN222996758U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN222996758U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>软硬板集成太阳能充电绑定引脚、触控引脚与光感IC，光感/充电/触控三功能一体</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>多功能元器件位置设计与摆放挑战大，结构复杂难以简化</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>线路板上端延伸太阳能电池正负极绑定引脚，中间区域设触控引脚与光感IC，元件区设连接器与触控IC，各引脚统一汇接至连接器</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>实现不同功能的有效集成与连接，简化电子触控产品整体结构，提高设计简洁性与可行性</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=f7b23d9b-1862-4ef8-aafd-85cf77533c7b&shareId=FC2E9D18-E148-9F67-144C-24049CE5219F&from=EXPORT&signature=LILS0vPcR1GN3fwi31aNG0FeKUnK3oKWQIzco%2FDaTTg%3D&expire=94608000&date=20261204T085049Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <span class="section-tag">第二类 · 可转化为预研的专利</span>
+    <div class="patent-grid">
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=93fd45be-2f6e-47aa-921b-2931ea0265fb&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=MhEZKVcRr0c8MqTHrdzJI19dm80o2pmGhEzkfgjt3Ow%3D&expire=94608000&date=20261204T085323Z&version=1.0" target="_blank">CN119521584A</a><span style="color:var(--text-sub)">（同族合并：CN223246868U，一案双申）</span></div>
+            <div class="ptitle">一种超轻薄多触点可快拆的主机壳</div>
+            <div class="pmeta">🏢 湖南康通电子 | 📅 实质审查（同族CN223246868U已授权）</div>
+            <img src="images/CN119521584A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN119521584A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>主机壳中央厚区+两侧薄区分区，侧电路板/中央电路板（软硬板或整体FPC）分置，电池仓居中</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>穿戴主机壳厚重影响佩戴舒适，织物电子融合场景还需可快拆以适应水洗</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>中央区域外表面设触点连接器母头与独立公座配套，电池仓分布于中央电路板两侧，POGPIN连接器与磁铁防呆实现轻薄快拆</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>减小主机壳中央厚度同时提升电池容量与续航，降低两端厚度提升佩戴舒适感</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>"中央电池仓+侧软硬板+快拆触点"的主机壳供电布局，可迁移到穿戴模组与手机配件供电架构预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=93fd45be-2f6e-47aa-921b-2931ea0265fb&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=MhEZKVcRr0c8MqTHrdzJI19dm80o2pmGhEzkfgjt3Ow%3D&expire=94608000&date=20261204T085323Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=6e6e4cb2-5f6f-4c7e-bfef-43dd8c726c4c&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=O0eyOGjy8Qcv6A%2FXiBKwmMkXnPuPTGismAC%2FSBxVDoY%3D&expire=94608000&date=20261204T085323Z&version=1.0" target="_blank">CN121355544A</a></div>
+            <div class="ptitle">多层软硬结合板、电池模组及电池包</div>
+            <div class="pmeta">🏢 东莞硅翔绝缘材料 | 📅 实质审查</div>
+            <img src="images/CN121355544A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN121355544A_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>PCB主控板与多层FPC采集板胶接一体，从控芯片与电子器件前置集成于采集板</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>主控板与FPC采集板分设导致信号传输慢、占空间，单层采集线路占用宽度大、效率低</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>FPC采集板由多层线路层+覆盖膜+胶合层构成，从控芯片汇总电芯电压与温度信号直传主控板，减少线束转接</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>结构紧凑减少占用空间，提高电池包空间利用率与集成度，实现电芯高效管理</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>BMS"多层FPC采集+从控芯片前置"架构可迁移到大容量终端供电管理与电池包预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=6e6e4cb2-5f6f-4c7e-bfef-43dd8c726c4c&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=O0eyOGjy8Qcv6A%2FXiBKwmMkXnPuPTGismAC%2FSBxVDoY%3D&expire=94608000&date=20261204T085323Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=162a37ac-4b91-40c2-9d99-5a45c33e5e8c&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=s4UZpM1JuhfC1J7FBiFSJ02XxJ51fENt84t0ArL50K4%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">CN222171472U</a></div>
+            <div class="ptitle">一种具有软硬结合线路板的智能戒指</div>
+            <div class="pmeta">🏢 重庆舟海智能 | 📅 授权</div>
+            <img src="images/CN222171472U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/CN222171472U_2.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>硬板载件+软板弯折贴附戒指内环壁，凹口/凸台定位并留注塑走胶间隙</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>弯折后电路板与外壳尺寸不匹配，安装不稳定、固定困难</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>硬板外表面安装电子元件，硬软板连接处两端开凹口、上下侧设凸台，灌胶体内电芯侧置板组件，保证器件位置一致性</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>实现电路板与外壳稳定安装，保护电子器件，降低装配难度并提升生产效率与良品率</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>环形/异形腔体内"硬板载件+软板弯折贴附+凸台定位"工艺路径，可用于戒指/手表类新形态供电布局预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=162a37ac-4b91-40c2-9d99-5a45c33e5e8c&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=s4UZpM1JuhfC1J7FBiFSJ02XxJ51fENt84t0ArL50K4%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <!-- 小结 -->
+    <h3>5.5 本章小结</h3>
+    <div class="highlight-box">
+        <ol>
+            <li><b>共同叙事</b>：电池连接软硬板"释放电池空间"——冠宇长度层叠、欣旺达错位叠置、欣威减件减薄三条路径殊途同归；</li>
+            <li><b>集成趋势</b>：保护芯片与BMS从"独立板+线束"走向软硬板一体（欣威保护芯片兼极耳焊盘、硅翔多层采集板前置从控芯片）；</li>
+            <li><b>无线充路线</b>：线圈分区绕制适配异形空间 + 连接电路板组件化（联滔族），在不牺牲面积前提下保充电效率；</li>
+            <li><b>穿戴供电</b>：中央电池仓+侧软硬板+快拆触点（康通族）、环形电芯贴附（舟海）、光感/充电/触控引脚一体（信利），轻薄与多功能并进；</li>
+            <li><b>布局建议</b>：申请高度分散无霸主，正是窗口期；优先围绕电池侧空间释放结构、保护/BMS集成、异形线圈一体化三条路径开展结构专利布局。</li>
+        </ol>
+    </div>
+</div>
+<div class="chapter" id="ch6">
+    <h2>六、天线射频一体化软硬结构 专利分析</h2>
+    <p class="chapter-intro">本章聚焦天线射频与软硬结合板的一体化设计：天线不再是"贴上去的独立FPC"，而是嵌入刚挠结构、与金属外壳/框架耦合共辐射的整机射频单元。坦诚说明：本章检索命中59件，但终端相关且达4分以上的仅4件（同族合并后4张卡）——命中池被军用雷达、星载相控阵、量子通信类刚挠组件占据多数，终端天线一体设计是一个"小而精"的领域，专利少但每件都直指金属机身时代的辐射核心矛盾。</p>
+
+    <!-- 知识加油站 -->
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>📚</span><h3>知识加油站：终端天线 × 软硬结合结构</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>终端天线互连演进</h4>
+                <ul>
+                    <li>1.0：独立天线弹片/支架天线，射频走线经同轴线或普通FPC馈电</li>
+                    <li>2.0：LCP/MPI天线FPC替代同轴线，天线与馈线一体成型，省空间降损耗</li>
+                    <li>3.0：天线FPC与软硬板一体——刚性区载射频器件、挠性区做辐射体，馈点与匹配网络共板</li>
+                    <li>前沿：与软硬板/外壳一体化——金属中框、镜腿、戒指壳直接参与辐射（缝隙/耦合谐振）</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>金属机身时代的辐射难题</h4>
+                <ul>
+                    <li><b>屏蔽困境</b>：金属框架/外壳形成电磁屏蔽，传统天线净空被压缩殆尽</li>
+                    <li><b>缝隙天线思路</b>：利用金属框架与显示面板/支架之间的缝隙，由刚挠板非导电段对准缝隙辐射</li>
+                    <li><b>耦合辐射思路</b>：天线FPC不直接辐射，而是与金属外壳电磁耦合、谐振频点匹配，把外壳变成辅助辐射体</li>
+                    <li><b>人体加载</b>：贴近人体（戒指/鞋垫/眼镜）频移大、效率低，需低介电隔离层与地背协同</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>LCP/MPI低损耗挠曲线路价值</h4>
+                <ul>
+                    <li>毫米波/Sub-6G频段下，普通PI挠性线路损耗陡增，LCP/MPI介电损耗低、吸湿率低</li>
+                    <li>天线FPC与软硬板一体化后，馈线长度趋零，插损与阻抗不连续点同步减少</li>
+                    <li>LCP基材尺寸稳定性好，利于天线谐振频点的一致性控制（对耦合匹配方案尤其关键）</li>
+                    <li>与部门LCP天线FPC预研直接对口：低损耗馈线 + 一体化辐射结构是同一条技术主线</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>方案对比</h4>
+                <div class="table-scroll">
+                <table class="data-table">
+                    <tr><th>维度</th><th>独立天线+馈线</th><th>天线FPC一体</th><th>外壳耦合/缝隙辐射</th></tr>
+                    <tr><td>净空需求</td><td>大</td><td>中</td><td>小（复用缝隙/外壳）</td></tr>
+                    <tr><td>馈线损耗</td><td>同轴线/FPC插损</td><td>低（馈点共板）</td><td>低（谐振匹配）</td></tr>
+                    <tr><td>金属机身适配</td><td>差</td><td>一般</td><td>优</td></tr>
+                    <tr><td>设计复杂度</td><td>低</td><td>中</td><td>高（频点匹配敏感）</td></tr>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检索概况 -->
+    <h3>6.1 检索概况</h3>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">59</div><div class="stat-label">检索命中专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">高相关（≥4分，同族合并后）</div></div>
+        <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">本章重点专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">2024-2026</div><div class="stat-label">申请日分布 15/21/23</div></div>
+    </div>
+    <div class="highlight-box">
+        <h4>📌 本章概况速览</h4>
+        <ul>
+            <li><b>TOP申请人</b>：世大新材料、上海酉尼科线缆、成都恪赛、中电科38所、国盾量子（各2件）——材料厂与军工院所占量，终端大厂缺席TOP榜</li>
+            <li><b>技术热点</b>：缝隙天线、外壳耦合辐射、穿戴镜腿天线集成、传感天线一体化</li>
+            <li><b>一句话小结</b>：终端天线一体设计是小而精的赛道——专利总量小，但三星/歌尔/CARPO每件都瞄准金属外壳与小腔体的辐射矛盾，值得精选深读。</li>
+        </ul>
+    </div>
+
+    <!-- TOP申请人 -->
+    <h3>6.2 TOP申请人分析</h3>
+    <div class="chart-container"><canvas id="ch6_applicantsChart"></canvas></div>
+    <div class="table-scroll">
+    <table class="data-table">
+        <tr><th>排名</th><th>申请人（归一化）</th><th>申请量（件）</th><th>布局特征</th></tr>
+        <tr><td>1</td><td>世大新材料</td><td>2</td><td>高频低损耗材料/天线基材</td></tr>
+        <tr><td>2</td><td>上海酉尼科线缆</td><td>2</td><td>射频线缆/馈线组件</td></tr>
+        <tr><td>3</td><td>成都恪赛</td><td>2</td><td>射频组件（毫米波方向）</td></tr>
+        <tr><td>4</td><td>ULTRAHUMAN</td><td>2</td><td>穿戴终端（智能戒指类）</td></tr>
+        <tr><td>5</td><td>中电科38所</td><td>2</td><td>军用雷达刚挠天线组件</td></tr>
+        <tr><td>6</td><td>国盾量子</td><td>2</td><td>量子通信射频前端</td></tr>
+        <tr><td>7</td><td>DuPont</td><td>1</td><td>材料（LCP/PI类）</td></tr>
+        <tr><td>8</td><td>Amphenol</td><td>1</td><td>射频连接器/互连</td></tr>
+    </table>
+    </div>
+    <div class="highlight-box">
+        <h4>💡 洞察：量在军工与材料厂，终端大厂仅两族——既是预警也是机会</h4>
+        <ul>
+            <li>TOP榜被材料厂（世大新材/DuPont）、线缆连接器厂（酉尼科/Amphenol）与军工院所（中电科38所/国盾量子）占据，申请量均为1-2件，高度分散；</li>
+            <li>终端大厂中仅三星（缝隙天线族）与歌尔（戒指外壳耦合天线）各落1族，手机终端主力厂商（苹果/华为/小米/OPPO/vivo）在"天线×软硬一体"方向公开专利极少；</li>
+            <li>这既是预警信号（友商可能以技术秘密方式布局，或该方向尚未进入专利密集期），也是机会窗口——现在布局终端天线一体结构专利，容易形成高价值基础专利。</li>
+        </ul>
+    </div>
+
+    <!-- 技术热点 -->
+    <h3>6.3 技术热点分析</h3>
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>🔍</span><h3>子方向分布（基于4件高相关专利）</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card"><h4>缝隙天线（1件）</h4><p>刚挠板非导电段对准金属框架与显示面板间的缝隙，直接以缝隙作辐射口径——三星可穿戴族是唯一代表，金属机身净空极限解。</p></div>
+            <div class="knowledge-card"><h4>外壳耦合天线（1件）</h4><p>天线FPC与环形金属外壳电磁耦合、谐振频点匹配，金属外壳升格为辅助辐射体——歌尔智能戒指方案，小腔体金属壳的辐射思路。</p></div>
+            <div class="knowledge-card"><h4>穿戴镜腿天线（1件）</h4><p>刚挠PCB沿镜腿内腔布线，天线与通信控制模块同板集成，兼顾结构强度与辐射空间——CARPO运动眼镜。</p></div>
+            <div class="knowledge-card"><h4>传感天线一体化（1件）</h4><p>PIFA天线+地背+低介电泡棉隔离+刚挠电子岛，天线与压力传感、整流储能共板——鞋垫无源标签，近人体加载的教科书式解法。</p></div>
+        </div>
+    </div>
+    <div class="highlight-box">
+        <h4>📌 跨域备查：军用毫米波刚挠组件（3分段，不设卡片）</h4>
+        <ul>
+            <li>命中池中军用毫米波相控阵刚挠组件占比高，其中 <b>CN120728214B</b>（可折叠毫米波相控阵）与 <b>CN121332190A</b>（刚柔过渡天线馈电）在毫米波模组互连上有借鉴价值：可折叠阵面的刚挠弯折馈电、刚柔过渡区阻抗连续性处理，可迁移到手机毫米波天线模组的馈电网络设计；</li>
+            <li>两者已达终端相关度3分档，已留档备查，但因应用场景（雷达/星载）与终端差异大，本章不设重点专利卡片。</li>
+        </ul>
+    </div>
+
+    <!-- 重点专利 -->
+    <h3>6.4 重点专利详解</h3>
+    <span class="section-tag">第一类 · 领域关键专利</span>
+    <div class="patent-grid">
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=fcadb1f7-23ca-4624-852a-b58f0f8cae21&shareId=GE733566-7B9B-7G8C-C4CE-45C274GC6294&from=EXPORT&signature=%2BGGk5mZFjiC%2F%2FRaFVSHA%2Fh3tMTVOU71RaJIC3Yr9Hvg%3D&expire=94608000&date=20261204T085410Z&version=1.0" target="_blank">EP4707959A4</a><span style="color:var(--text-sub)">（同族双件：US20260259581A1）</span></div>
+            <div class="ptitle">包括刚性-柔性印刷电路板的可穿戴电子设备</div>
+            <div class="pmeta">🏢 三星电子（韩国） | 📅 公开 / 同族US实质审查</div>
+            <img src="images/EP4707959A4.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>刚挠板刚性部分延伸至显示槽的非导电部分对准金属框架缝隙，以缝隙天线辐射，加宽填充切割区域提升辐射性能</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>可穿戴设备金属框架紧邻电子电路，干扰无线信号收发，天线性能被金属结构压制</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>刚性部分位于金属框架内表面与支架侧表面之间，第一部分载电子电路、第二部分延伸至显示器并由支架支撑，非导电部分相对金属框架与显示器间缝隙布置并向外辐射信号</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>最大限度减少金属框架干扰，增强缝隙天线性能，优化可穿戴设备无线信号传输与接收</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=fcadb1f7-23ca-4624-852a-b58f0f8cae21&shareId=GE733566-7B9B-7G8C-C4CE-45C274GC6294&from=EXPORT&signature=%2BGGk5mZFjiC%2F%2FRaFVSHA%2Fh3tMTVOU71RaJIC3Yr9Hvg%3D&expire=94608000&date=20261204T085410Z&version=1.0" target="_blank">🔗 查看详情（EP4707959A4）</a> ｜ <a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=bd3cc8ef-4ed0-4807-892f-621d83a38a13&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=ADiYbKe4UrAMGTKD%2FM6zB3BUb1LCrJZB%2Bo%2FSeaVTO34%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">US20260259581A1</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=dbff5843-8ca3-4e54-bd51-f28fa3c778dc&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=ZorbfYvpw1xXUbD8sNdjOKoq9XPxfvYArXYS3ARHAzE%3D&expire=94608000&date=20261204T085323Z&version=1.0" target="_blank">CN122246476A</a></div>
+            <div class="ptitle">智能戒指和天线的设计方法</div>
+            <div class="pmeta">🏢 北京歌尔泰克科技 | 📅 实质审查</div>
+            <img src="images/CN122246476A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>天线FPC与环形金属外壳电磁耦合、谐振频点匹配，金属外壳充当辅助辐射体</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>智能戒指环形金属外壳形成电磁屏蔽效应，有限空间内难以有效辐射电磁波</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>天线FPC连接于软硬结合板第一端、第二端接电池组件，天线FPC谐振频点与环形金属外壳自谐振频点相匹配，经电磁耦合将射频能量传递至外壳辐射</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>使用金属外壳仍保证天线辐射效果，无需额外辐射部件，最大化利用内部空间，兼顾结构稳定性与射频性能</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=dbff5843-8ca3-4e54-bd51-f28fa3c778dc&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=ZorbfYvpw1xXUbD8sNdjOKoq9XPxfvYArXYS3ARHAzE%3D&expire=94608000&date=20261204T085323Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=6f5d7d59-f75e-4dfd-80ea-7656dc28097b&shareId=GE733566-7B9B-7G8C-C4CE-45C274GC6294&from=EXPORT&signature=L0PKxv6uQvWzsPjybKFT03kGaTn9Ridf9Z0owevG10M%3D&expire=94608000&date=20261204T085410Z&version=1.0" target="_blank">PH22026050013U1</a></div>
+            <div class="ptitle">具有集成通信系统的运动眼镜</div>
+            <div class="pmeta">🏢 CARPO JOSEPH BRYAN C | 📅 已授权</div>
+            <img src="images/PH22026050013U1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>刚挠PCB整体置入镜腿内腔，无线天线与通信控制模块、麦克风、音频换能器同板集成</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>运动场景需要免提无线音频通信，又要保持耳道开放与环境声感知，独立耳机/耳塞不满足需求</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>镜腿限定容纳电子部件的内腔，刚性-柔性印刷电路板设置于镜腿内，支撑无线通信控制模块、至少一个麦克风、音频输出换能器、无线天线及可充电电源与充放电保护电路；音频输出可为骨传导换能器、开放耳式扬声器或咬嘴式音频换能器</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>通信系统全部集成于镜腿内，提供免提无线音频通信，耳道基本不受阻碍并保持对周围声音的环境感知，消除对外部耳机/耳塞的需要</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=6f5d7d59-f75e-4dfd-80ea-7656dc28097b&shareId=GE733566-7B9B-7G8C-C4CE-45C274GC6294&from=EXPORT&signature=L0PKxv6uQvWzsPjybKFT03kGaTn9Ridf9Z0owevG10M%3D&expire=94608000&date=20261204T085410Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <span class="section-tag">第二类 · 可转化为预研的专利</span>
+    <div class="patent-grid">
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=a8835916-e435-4058-9bd7-2a43564b1797&shareId=GE733566-7B9B-7G8C-C4CE-45C274GC6294&from=EXPORT&signature=H5ER1J7d16JcAvXzUaN3z4wvuBYXnQYJApUJwgnzXVc%3D&expire=94608000&date=20261204T085410Z&version=1.0" target="_blank">CN122409024A</a></div>
+            <div class="ptitle">用于鞋垫的压力传感标签与天线一体化结构及其实现方法</div>
+            <div class="pmeta">🏢 黄河科技学院 | 📅 实质审查</div>
+            <img src="images/CN122409024A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>PIFA天线+2~5mm低介电泡棉隔离层+高覆盖率地背+刚挠结合电子岛一体化，解决近人体加载下天线频移大、效率低的问题</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>UHF无源RFID传感标签在鞋垫内体积大、舒适性差、寿命短，高弯折和汗液环境下难以稳定供能与采集足底压力信号</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>脚底接触层/薄膜FSR/弹性支撑层/泡棉隔离层/柔性倒F天线与地背（地背铜箔覆盖率≥70%，天线平面尺寸≤约50×50mm）依次层叠；刚挠结合电子岛安装射频IC、Pi型匹配网络、整流储能模块与传感接口，经柔性连线接天线馈点；应力释放+三防防护</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>读写器EIRP 10~20dBm、距离≤15cm条件下实现50~100Hz级足底压力采样与稳定回读（原文数据）；高弯折与汗液环境下射频IC及匹配/整流/储能/传感接口可靠，延长使用寿命，适合大规模生产</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>近人体加载的"天线+低介电隔离+地背+刚挠电子岛"协同设计，可直接迁移为手机/穿戴LCP天线FPC预研中人体影响与小腔体辐射的参考架构</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=a8835916-e435-4058-9bd7-2a43564b1797&shareId=GE733566-7B9B-7G8C-C4CE-45C274GC6294&from=EXPORT&signature=H5ER1J7d16JcAvXzUaN3z4wvuBYXnQYJApUJwgnzXVc%3D&expire=94608000&date=20261204T085410Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <!-- 小结 -->
+    <h3>6.5 本章小结</h3>
+    <div class="highlight-box">
+        <ol>
+            <li><b>领域特征</b>：终端天线一体设计是小而精赛道——59件命中池被军用雷达/星载/量子类占据多数，终端相关高分仅4件，每件都直指金属机身/小腔体的辐射矛盾；</li>
+            <li><b>两条辐射路线</b>：三星缝隙天线（刚挠板非导电段对准金属框架缝隙）与歌尔外壳耦合（金属壳升格辅助辐射体）代表了金属机身时代"借结构辐射"的两大主流思路；</li>
+            <li><b>新形态集成</b>：CARPO镜腿方案显示，穿戴异形腔体内"天线+通信+音频"共板集成正在成为标配设计语言，刚挠PCB是唯一能贴合腔体的载体；</li>
+            <li><b>跨域借鉴</b>：3分段的军用毫米波刚挠组件（CN120728214B可折叠相控阵、CN121332190A刚柔过渡馈电）在毫米波模组馈电互连上有借鉴价值，已留档备查；</li>
+            <li><b>对部门LCP天线FPC预研的提示</b>：LCP/MPI低损耗挠曲线路是天线FPC一体化的基材底座——预研应沿"低损耗馈线（LCP）→ 天线FPC与软硬板一体 → 与外壳/缝隙耦合辐射"三级路线推进，并同步积累近人体加载（隔离层/地背/频点匹配）的设计资产；终端大厂在该方向公开专利极少，正是布局高价值基础专利的窗口期。</li>
+        </ol>
+    </div>
+</div>
+<div class="chapter" id="ch7">
+    <h2>七、新形态终端与可靠性设计 专利分析</h2>
+    <p class="chapter-intro">本章聚焦AI眼镜、智能戒指、智能眼罩等新形态穿戴终端与动态弯折可靠性设计：异形腔体内的刚挠一体布局、贴肤弯折/拉伸互联、焊点疲劳与界面失效治理是三条主线。检索命中94件（2024-2026年申请；另有约50件"刚柔耦合"机械/纺织类噪声已排除），筛选后重点呈现8件专利——2025-2026年申请激增，穿戴新形态正成为刚挠板的增量市场，可靠性方案也从"焊点加固"转向滚动补偿、应力释放的体系化设计。</p>
+
+    <!-- 知识加油站 -->
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>📚</span><h3>知识加油站：新形态终端 × 刚挠可靠性</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>新形态终端对软硬板的三大诉求</h4>
+                <ul>
+                    <li><b>异形腔体</b>：镜腿细长不规则腔、戒指环形腔、眼罩额头曲面——FPC段承担三维走线，刚性段只在载件区保留</li>
+                    <li><b>超轻薄</b>：省连接器+电池后置/贴壁布局，镜腿类结构可做到体积减半量级</li>
+                    <li><b>贴肤弯折</b>：采集电极/传感器需随曲面贴附，刚挠结合板整体水平向可弯是基本能力</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>动态弯折可靠性：三大失效模式与对策</h4>
+                <ul>
+                    <li><b>焊点疲劳</b>→ 导电珠滚动补偿/弹性复位，把疲劳寿命从焊点转移到镀金层与弹簧</li>
+                    <li><b>界面分层</b>→ 波浪形电极绕行、尺寸梯度阵列、缓冲胶层释放弯曲应力</li>
+                    <li><b>金属断线</b>→ 蛇形蜿蜒走线、外凸弧形绕行拓扑，避开感知/发热区</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>可拉伸刚柔互联前沿</h4>
+                <ul>
+                    <li>路线一：<b>结构可拉伸</b>——波浪/网格走线+岛桥结构（传统FPC改造）</li>
+                    <li>路线二：<b>材料可拉伸</b>——液态金属复合材料印刷电路层，衬底本征可拉伸（维信/A*STAR）</li>
+                    <li>交界重叠区实现"可拉伸层—不可拉伸层"电互联，密封剂封装保证可靠性</li>
+                    <li>定位：表皮电子/贴肤拉伸场景的预研窗口，距量产仍有工艺成熟度差距</li>
+                </ul>
+            </div>
+            <div class="knowledge-card">
+                <h4>方案对比</h4>
+                <div class="table-scroll">
+                <table class="data-table">
+                    <tr><th>维度</th><th>分立FPC+连接器</th><th>刚挠一体异形布局</th><th>可拉伸刚柔互联</th></tr>
+                    <tr><td>腔体适配</td><td>靠折弯+补强，占空间</td><td>FPC段贴合不规则腔</td><td>衬底本征可拉伸</td></tr>
+                    <tr><td>动态弯折</td><td>焊点/补强边界疲劳</td><td>滚动补偿/波浪电极可解</td><td>形变随衬底释放</td></tr>
+                    <tr><td>轻薄表现</td><td>连接器占高</td><td>体积可减半量级</td><td>超薄表皮化</td></tr>
+                    <tr><td>成熟度</td><td>高</td><td>中高（已有授权案例）</td><td>前沿预研</td></tr>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检索概况 -->
+    <h3>7.1 检索概况</h3>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">94</div><div class="stat-label">检索命中专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">高相关（≥4分，跨章去重后）</div></div>
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">本章重点专利（件）</div></div>
+        <div class="stat-card"><div class="stat-value">2024-2026</div><div class="stat-label">申请日分布 11/48/35</div></div>
+    </div>
+    <div class="highlight-box">
+        <h4>📌 本章概况速览</h4>
+        <ul>
+            <li><b>TOP申请人</b>：株洲国创轨道/吉林大学/OASIS DEVICES/ULTRAHUMAN/南京航空航天大学/南开大学各2件——量高度分散，学界与穿戴新创并进，无终端大厂压场</li>
+            <li><b>技术热点</b>：穿戴异形腔体布局、动态弯折可靠性（焊点疲劳/分层/断线）、可拉伸刚柔互联、贴肤采集装置、穿戴电源</li>
+            <li><b>一句话小结</b>：2025-2026申请激增，穿戴新形态是刚挠板增量市场。</li>
+        </ul>
+    </div>
+
+    <!-- TOP申请人 -->
+    <h3>7.2 TOP申请人分析</h3>
+    <div class="chart-container"><canvas id="ch7_applicantsChart"></canvas></div>
+    <div class="table-scroll">
+    <table class="data-table">
+        <tr><th>排名</th><th>申请人（归一化）</th><th>申请量（件）</th><th>布局特征</th></tr>
+        <tr><td>1</td><td>株洲国创轨道</td><td>2</td><td>轨道交通刚柔耦合结构（跨域噪声边界）</td></tr>
+        <tr><td>2</td><td>吉林大学</td><td>2</td><td>刚柔耦合/柔性电子学界布局</td></tr>
+        <tr><td>3</td><td>OASIS DEVICES</td><td>2</td><td>智能戒指刚挠FPC成环+包覆成型</td></tr>
+        <tr><td>4</td><td>ULTRAHUMAN</td><td>2</td><td>智能戒指穿戴结构</td></tr>
+        <tr><td>5</td><td>南京航空航天大学</td><td>2</td><td>柔性高压脉冲/刚柔复合基板</td></tr>
+        <tr><td>6</td><td>南开大学</td><td>2</td><td>柔性电子/可拉伸方向</td></tr>
+        <tr><td>7</td><td>苏州力亚</td><td>1</td><td>刚挠结合动态弯折可靠性（导电珠补偿）</td></tr>
+        <tr><td>8</td><td>深圳慧明眼镜</td><td>1</td><td>智能眼镜镜腿异形腔布局</td></tr>
+    </table>
+    </div>
+    <div class="highlight-box">
+        <h4>💡 洞察：赛道初起，单件定方向</h4>
+        <ul>
+            <li>TOP8申请人量均为1-2件且无终端大厂——新形态赛道尚处"分散创新期"，格局未定，正是布局窗口；</li>
+            <li>学界（吉大/南航/南开）与穿戴新创（OASIS/ULTRAHUMAN）平分秋色，高校专利多集中在可拉伸/柔性电源等前瞻层；</li>
+            <li>苏州力亚、深圳慧明单件即定义可靠性与异形布局方向，印证该赛道"单件高价值"特征，适合重点专利跟踪而非简单计数。</li>
+        </ul>
+    </div>
+
+    <!-- 技术热点 -->
+    <h3>7.3 技术热点分析</h3>
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>🔍</span><h3>子方向分布（基于8件重点专利）</h3></div>
+        <div class="knowledge-grid">
+            <div class="knowledge-card"><h4>穿戴异形布局（2件）</h4><p>慧明智能眼镜腿"硬PCB居中+前后FPC"三段式刚挠适配不规则腔；OASIS智能戒指刚挠FPC弯曲成环+包覆成型，服务戒指/眼镜类超紧凑腔体。</p></div>
+            <div class="knowledge-card"><h4>动态弯折可靠性（2件）</h4><p>苏州力亚导电珠滚动补偿替代焊点疲劳；河北科大波浪电极+尺寸梯度阵列应力释放防剥离——从"加固焊点"转向"重构传力路径"。</p></div>
+            <div class="knowledge-card"><h4>可拉伸刚柔互联（1件）</h4><p>盐城维信/A*STAR以液态金属复合材料印刷可拉伸电路层，与银浆不可拉伸层交界重叠互联，打开贴肤拉伸场景。</p></div>
+            <div class="knowledge-card"><h4>贴肤采集装置（2件）</h4><p>北科大柔性超声贴片多条弯折线柔刚结合电路板+换能器嵌入；长城开发智能眼罩软硬结合板整体水平弯折贴额，兼顾采集稳定性与佩戴舒适。</p></div>
+            <div class="knowledge-card"><h4>穿戴电源（1件）</h4><p>南航单级Marx+分布式IPOS脉冲变压器网络集成于刚柔耦合复合基板，实现柔性基材上的高压脉冲微型化薄型化。</p></div>
+        </div>
+    </div>
+
+    <!-- 重点专利 -->
+    <h3>7.4 重点专利详解</h3>
+    <span class="section-tag">第一类 · 领域关键专利</span>
+    <div class="patent-grid">
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=95c451d1-f7da-4179-8009-06617ca6763a&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=Q0k7VZQGt0QpYKzlijj9TDyYMZZdsUXAw3o6RdcgVcQ%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">CN122742263A</a></div>
+            <div class="ptitle">一种刚挠结合的复合集成电路板</div>
+            <div class="pmeta">🏢 苏州力亚电子 | 📅 实质审查</div>
+            <img src="images/CN122742263A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>结合区以导电珠滚动位移补偿变形，替代焊点直接承载动态弯折</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>刚挠结合区动态弯折下焊点疲劳失效、力电耦合缺陷、金属导线断裂与界面分层腐蚀，连接可靠性差</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>滑动对接件+连接集成模块；组合卡件承担应力、导电珠滚动补偿、扭力弹簧弹性复位、限程触柱硬止挡协同</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>热/力耦合疲劳转化为可控滚动摩擦与弹性势能，动态弯折可靠性呈指数级提升（原文），寿命改由导电珠镀金层耐磨寿命与扭力弹簧疲劳寿命决定</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=95c451d1-f7da-4179-8009-06617ca6763a&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=Q0k7VZQGt0QpYKzlijj9TDyYMZZdsUXAw3o6RdcgVcQ%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=9e1021f0-4fc5-4cf0-8720-8eda32782230&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=YizGktRMuXKKR2kPp2IOMvswNAI0PkB2d9Dqm9S9s0U%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">CN224840684U</a></div>
+            <div class="ptitle">一种镜腿及智能眼镜</div>
+            <div class="pmeta">🏢 深圳慧明眼镜 | 📅 已授权</div>
+            <img src="images/CN224840684U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>硬性PCB居容纳腔中段+前后FPC三段式刚挠结合板，适配镜腿不规则腔</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>智能眼镜镜腿体积大、长度偏长，有限空间内多功能组件集成难，影响佩戴便捷与舒适</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>硬PCB布于容纳腔中间段，前端FPC近镜框连接交互组件、后端FPC连后置电池，FPC可弯折灵活走线适配不规则空间</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>镜腿体积较同类产品缩减一半（原文数据），兼顾高可靠性与佩戴稳定性</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=9e1021f0-4fc5-4cf0-8720-8eda32782230&shareId=97GF8FDF-21ED-6160-BG31-3D61GG4DD07C&from=EXPORT&signature=YizGktRMuXKKR2kPp2IOMvswNAI0PkB2d9Dqm9S9s0U%3D&expire=94608000&date=20261204T085239Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=529f24f6-d4bc-4941-881f-18814f7c7e30&shareId=BF328CCC-GECG-6753-BCD0-9D5E3764F07D&from=EXPORT&signature=%2FDYiLrIwIrRef59qiTAsqNO3uusEp5XHmID9vNO6ohc%3D&expire=94608000&date=20261204T091428Z&version=1.0" target="_blank">WO2025161888A1</a></div>
+            <div class="ptitle">可拉伸的刚柔互联件及其制作方法</div>
+            <div class="pmeta">🏢 盐城维信 / 新加坡科技研究局 | 📅 PCT指定国</div>
+            <img src="images/WO2025161888A1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>液态金属复合材料印刷可拉伸电路层，与银浆不可拉伸层交界重叠互联</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>刚柔互联件中柔性电路系统衬底本身不可拉伸，可拉伸性能差，难以满足可穿戴电子装置要求</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>可拉伸衬底上分别印刷银浆与液态金属复合材料形成不可拉伸/可拉伸电路层，交界重叠区互联，密封剂封装+支撑层贴合</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>实现刚性电路系统与柔性电路系统间的优良电子互联，满足可穿戴电子装置的可拉伸性能与可靠性要求</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=529f24f6-d4bc-4941-881f-18814f7c7e30&shareId=BF328CCC-GECG-6753-BCD0-9D5E3764F07D&from=EXPORT&signature=%2FDYiLrIwIrRef59qiTAsqNO3uusEp5XHmID9vNO6ohc%3D&expire=94608000&date=20261204T091428Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=24c1204a-9e0c-41a5-b3af-9b9f56bb58f7&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=7kytrIkwuo2%2Bgwi0qn1ZBhQb5K%2Fz8eW7cEoeHSTnMKk%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">CN122398359A</a></div>
+            <div class="ptitle">一种柔性可穿戴超声贴片系统</div>
+            <div class="pmeta">🏢 北京科技大学 | 📅 实质审查</div>
+            <img src="images/CN122398359A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>多条弯折线柔刚结合电路板+换能器腔体嵌入式集成，曲面贴附低剖面</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>可穿戴超声设备通道数不足、曲面贴附性有限、整体厚度大、热管理不足，长期连续工作稳定性不佳</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>多前端同步采集+分层数字同步统一孔径成像；柔刚结合电路板多刚性功能区经多条柔性连接区弯折；非贴肤侧高导热柔性封装/贴肤侧亲肤封装；差异化启停低功耗</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>兼顾高通道阵列成像、柔性贴附、低剖面集成与热安全管理，适用深部组织连续监测与动态结构评估</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=24c1204a-9e0c-41a5-b3af-9b9f56bb58f7&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=7kytrIkwuo2%2Bgwi0qn1ZBhQb5K%2Fz8eW7cEoeHSTnMKk%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card key">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=107c3f9b-e77f-4a1b-800d-569e60702eff&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=dXqrCxMSe5muslnCbQlT0h%2Fzdn0xv22mzp21Nui5WF4%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">CN222917701U</a></div>
+            <div class="ptitle">一种智能眼罩</div>
+            <div class="pmeta">🏢 深圳长城开发 | 📅 已授权</div>
+            <img src="images/CN222917701U.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>信号采集装置可拆卸+软硬结合板多硬板FPC互联，整体水平向弯折贴额</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>采集装置集成于眼罩额头佩戴不舒适、不可单独清洁；分体式又存在贴额接触稳定性不足，影响数据准确性</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>柔性外壳内固定多块硬质电路板+柔性电路板连接，柔性电池入电池腔；5条条状脑电电极+PPG传感器开口；整体可水平弯折适应头型</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>提高信号采集稳定性与佩戴舒适度，眼罩本体可单独清洗，维护便捷</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=107c3f9b-e77f-4a1b-800d-569e60702eff&shareId=1C1EB6GD-76F1-8BF9-2237-9EG17EG5229C&from=EXPORT&signature=dXqrCxMSe5muslnCbQlT0h%2Fzdn0xv22mzp21Nui5WF4%3D&expire=94608000&date=20261204T085325Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <span class="section-tag">第二类 · 可转化为预研的专利</span>
+    <div class="patent-grid">
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=0275ae38-4dd5-4314-b7a1-d13a772d65e2&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=FzL46BwJUPgKybCmVccmE62Fx6IFYI3%2Bk%2B4OAUHUYpY%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">US20260079529A1</a><span style="color:var(--text-sub)">（同族双件：<a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=02fb3295-4b6c-4bd7-975c-75ee52ef0665&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=yow1TJdpBCzGW6JSzGpmYYvn716NDSO4sL37vG3kGg4%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">WO2025212271A9</a>，合并一张卡）</span></div>
+            <div class="ptitle">可穿戴智能戒指系统和方法</div>
+            <div class="pmeta">🏢 OASIS DEVICES | 📅 实质审查（US）/ PCT指定国（WO）</div>
+            <img src="images/US20260079529A1.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <img src="images/WO2025212271A9.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>刚挠FPC弯曲成环+包覆成型包封，光学/电容触摸+旋转手势多模态交互</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>智能戒指嘈杂环境语音识别受限、硬件复杂、电容触摸分辨率有限、刚挠PCB限制组件集成与设计可制造性</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>一个或多个柔性印刷电路板弯曲成环并经包覆成型工艺包封；主控/麦克风/光学触摸/电容触摸电路分区布置于PCB，导电材料壁防误触</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>更薄更紧凑的设备外形改善可穿戴性，在不增加尺寸或厚度的情况下增强功能</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>环形腔体"刚挠FPC成环+包覆成型"路线，可迁移到戒指/指环类超紧凑穿戴的互连与整机封装预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=0275ae38-4dd5-4314-b7a1-d13a772d65e2&shareId=12CB67B3-616E-780G-3G3D-32G458781D72&from=EXPORT&signature=FzL46BwJUPgKybCmVccmE62Fx6IFYI3%2Bk%2B4OAUHUYpY%3D&expire=94608000&date=20261204T085141Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=56083f15-57db-4963-9b0f-a036f4ae479b&shareId=BF328CCC-GECG-6753-BCD0-9D5E3764F07D&from=EXPORT&signature=AeW7B%2F6YKwkTcRJUIw60yDxxyjY3peTMea2Brre%2BfUU%3D&expire=94608000&date=20261204T091428Z&version=1.0" target="_blank">CN122052582A</a></div>
+            <div class="ptitle">一种基于微型脉冲变压器网络的柔性高压脉冲发生器</div>
+            <div class="pmeta">🏢 南京航空航天大学 | 📅 实质审查</div>
+            <img src="images/CN122052582A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>单级Marx脉冲形成+分布式IPOS微型脉冲变压器网络集成于刚柔耦合复合基板</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>传统高压脉冲电源难以在柔性基材上实现高电压等级与长期稳定，体积大、重量重、器件堆叠高度高</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>连续柔性介质层+不连续刚性补强层定义器件承载区/柔性形变区；低剖面E型磁芯高匝数比微型变压器；蛇形蜿蜒走线工艺</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>高压电源极致微型化薄型化，解决复合基板机械可靠性问题，提升高频高压绝缘与散热性能，适合可穿戴环境</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>"刚柔耦合复合基板承载功率器件"的分区思路，可评估用于穿戴电源/柔性高压模块预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=56083f15-57db-4963-9b0f-a036f4ae479b&shareId=BF328CCC-GECG-6753-BCD0-9D5E3764F07D&from=EXPORT&signature=AeW7B%2F6YKwkTcRJUIw60yDxxyjY3peTMea2Brre%2BfUU%3D&expire=94608000&date=20261204T091428Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+        <div class="patent-card">
+            <div class="pnum"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=bee6b73a-c572-4d4c-9819-d42ce08c5a0a&shareId=BF328CCC-GECG-6753-BCD0-9D5E3764F07D&from=EXPORT&signature=tGvLEj%2FrMZHXN4lG04uXCfpPxwI1Kbe8MIguwhm4HaA%3D&expire=94608000&date=20261204T091428Z&version=1.0" target="_blank">CN122097058A</a></div>
+            <div class="ptitle">一种基于帕尔贴效应的柔性智能热电制冷额带及其控制方法</div>
+            <div class="pmeta">🏢 河北科技大学 | 📅 实质审查</div>
+            <img src="images/CN122097058A.png" class="pimg" alt="附图" onerror="this.style.display='none'">
+            <div class="pdesc"><strong>💡 创新点：</strong>波浪形柔性电极外凸弧形绕行+尺寸梯度热电阵列，应力释放防剥离</div>
+            <div class="pdesc"><strong>🔧 技术问题：</strong>刚性热电制冷器件与柔性可穿戴刚柔失配，导致阵列剥离、传感器热串扰、控温滞后与冻伤风险</div>
+            <div class="pdesc"><strong>⚙️ 技术手段：</strong>三维协同尺寸梯度排布热电阵列；电极走线避让感知模块的外凸弧形绕行拓扑；模糊逻辑PID自适应+降温速率安全斜率防过冷</div>
+            <div class="pdesc"><strong>✅ 效果：</strong>释放弯曲应力防止剥离，物理切断热串扰路径，实现安全准确的闭环降温</div>
+            <div class="presearch"><strong>🎯 可借鉴：</strong>波浪电极/梯度阵列的应力释放结构，可迁移到动态弯折区布线与贴肤器件防剥离预研</div>
+            <div class="plink"><a href="https://analytics.zhihuiya.com/patent-view/abst?patentId=bee6b73a-c572-4d4c-9819-d42ce08c5a0a&shareId=BF328CCC-GECG-6753-BCD0-9D5E3764F07D&from=EXPORT&signature=tGvLEj%2FrMZHXN4lG04uXCfpPxwI1Kbe8MIguwhm4HaA%3D&expire=94608000&date=20261204T091428Z&version=1.0" target="_blank">🔗 查看详情</a></div>
+        </div>
+    </div>
+
+    <!-- 小结 -->
+    <h3>7.5 本章小结</h3>
+    <div class="highlight-box">
+        <ol>
+            <li><b>可靠性路线换代</b>：从"焊点加固"转向滚动补偿（苏州力亚导电珠）与应力释放（河北科大波浪电极/梯度阵列），寿命瓶颈从焊点转移到镀金层与弹簧等可设计部件；</li>
+            <li><b>异形腔体布局成标配</b>：眼镜腿三段式刚挠、戒指FPC成环包覆、眼罩整体弯折贴额——"体积缩减一半"验证了刚挠一体对新形态终端的减重价值；</li>
+            <li><b>可拉伸前沿已开窗</b>：液态金属+可拉伸衬底（维信/A*STAR）打开贴肤拉伸场景，当前处预研窗口期，适合前瞻占位；</li>
+            <li><b>贴肤采集装置成体系</b>：多弯折线柔刚结合+嵌入式换能器/电极（北科大超声、长城开发眼罩），兼顾曲面贴附、低剖面与采集稳定性；</li>
+            <li><b>布局建议</b>：优先跟踪滚动补偿互连、波浪/梯度应力释放、成环包覆成型三条可转化路径，同步关注穿戴电源刚柔复合基板的跨域借鉴。</li>
+        </ol>
+    </div>
+</div>
+<div class="chapter" id="ch8">
+    <h2>八、研发布局建议</h2>
+    <p class="chapter-intro">基于二至七章的专利分析，面向互连技术部的终端整机设计与 FRCC 预研，提出以下五条布局建议。每条给出方向、理由、建议关注的专利/企业。</p>
+
+    <div class="highlight-box">
+        <h4>建议一：启动"堆叠解耦式"软硬互连架构预研（优先级：高）</h4>
+        <ul>
+            <li><b>方向</b>：刚性载板（高密度器件）+ 弯折FPC + 转接板分立制造再集成的解耦式堆叠架构，及其在手机3D堆叠中的变体。</li>
+            <li><b>理由</b>：高引脚器件与动态弯折的工艺矛盾是全行业痛点，解耦架构是目前唯一兼顾良率与弯折寿命的量产级路线；长电、美光已把该思路推进到芯片堆叠级，与部门3D堆叠方向契合。</li>
+            <li><b>关注</b>：斯纳普专利族（CN122642132A 等4件）、长电微电子 US20260198387A1、美光 US20250259972A1。</li>
+        </ul>
+    </div>
+
+    <div class="highlight-box">
+        <h4>建议二：布局刚挠边界可靠性与可修复结合工艺（优先级：高，直接服务FRCC预研）</h4>
+        <ul>
+            <li><b>方向</b>：刚挠边界弯矩释放结构（凹陷/减薄）、软硬结合增强与可修复焊接工艺、同层混压减薄。</li>
+            <li><b>理由</b>：刚挠边界开裂和软硬分离是失效TOP2，三星和小米分别从结构和工艺两端给出解法；弘信"纯胶/半固化片同层混压"与 FRCC 减薄变体路线直接相关，是本次检索中 FRCC 对口度最高的专利。</li>
+            <li><b>关注</b>：三星 EP4701350A1、小米 CN120676522A、苏州力亚 CN122742263A（导电珠补偿）、江西弘信 CN121751485A。</li>
+        </ul>
+    </div>
+
+    <div class="highlight-box">
+        <h4>建议三：摄像模组超薄互连作为近期项目落点（优先级：高）</h4>
+        <ul>
+            <li><b>方向</b>：RFPC开槽嵌入感光芯片、硬-柔-硬替代Z形FPC、OIS/可变光圈模组的一体化互连。</li>
+            <li><b>理由</b>：该领域高相关专利最密集且量化收益明确（原文有"光学高度降150μm"数据），丘钛/信利/天实精工/华为已形成完整方案树，可快速转化为我司摄像模组降高与防抖互连预研。</li>
+            <li><b>关注</b>：天实精工 CN223639443U/CN223514985U、昆山丘钛 CN224760303U、华为 CN121239926B、LG伊诺特 US12812251B2。</li>
+        </ul>
+    </div>
+
+    <div class="highlight-box">
+        <h4>建议四：建立转轴区互连路线跟踪清单（优先级：中）</h4>
+        <ul>
+            <li><b>方向</b>：穿轴FPC、导电部接触、FPC贯穿焊接三条转轴互连路线的对标与选型研究。</li>
+            <li><b>理由</b>：折叠形态进入放量期，荣耀与三星已展开路线竞争（专利各2族），转轴区是折叠机互连差异化的核心；建议持续监控并做弯折寿命对比测试。</li>
+            <li><b>关注</b>：荣耀 CN122014736A、CN122847861A、CN122691473A，三星 US20250113442A1。</li>
+        </ul>
+    </div>
+
+    <div class="highlight-box">
+        <h4>建议五：前瞻投入穿戴新形态与天线一体互连（优先级：中）</h4>
+        <ul>
+            <li><b>方向</b>：AI眼镜/戒指类异形腔体内的软硬板布局、缝隙/耦合辐射天线一体化、可拉伸刚柔互联。</li>
+            <li><b>理由</b>：穿戴新形态申请量 2025-2026 激增（本报告高相关8件全部为近两年申请），是刚挠板确定性增量市场；天线一体领域终端专利稀缺（仅4件），三星/歌尔先行，此时布局可形成卡位。</li>
+            <li><b>关注</b>：三星 EP4707959A4 族、歌尔 CN122246476A、深圳慧明 CN224840684U、盐城维信 WO2025161888A1。</li>
+        </ul>
+    </div>
+
+    <div class="knowledge-box">
+        <div class="knowledge-header"><span>🗺️</span><h3>建议与部门预研的衔接</h3></div>
+        <div class="table-scroll">
+        <table class="data-table">
+            <tr><th>本报告建议</th><th>对接部门方向</th><th>建议载体</th></tr>
+            <tr><td>建议一 堆叠解耦</td><td>3D堆叠、封装基板新工艺</td><td>预研立项+专利提案</td></tr>
+            <tr><td>建议二 边界可靠性/混压</td><td>FRCC替代FOP/POF预研</td><td>直接纳入HW预研课题</td></tr>
+            <tr><td>建议三 摄像模组超薄</td><td>小型化（不等厚FPC、器件埋入）</td><td>项目落地+降高测试</td></tr>
+            <tr><td>建议四 转轴互连跟踪</td><td>耐弯折（蛇形线路）</td><td>友商对标+寿命对比测试</td></tr>
+            <tr><td>建议五 穿戴/天线一体</td><td>无线充FPC、LCP低损耗、小型化</td><td>前瞻预研+专利卡位</td></tr>
+        </table>
+        </div>
+    </div>
+</div>
+</div>
+<script>
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+new Chart(document.getElementById('focusChart'), {
+    type: 'pie',
+    data: {
+        labels: ['整机堆叠 182', '摄像传感 106', '显示转轴 191', '电源充电 124', '天线射频 59', '新形态可靠性 94'],
+        datasets: [{ data: [182, 106, 191, 124, 59, 94], backgroundColor: ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: '检索命中分布（件，共756）', font: { size: 14, weight: 'bold' } }, legend: { position: 'right' } } }
+});
+new Chart(document.getElementById('focusQualifiedChart'), {
+    type: 'bar',
+    data: {
+        labels: ['整机堆叠', '摄像传感', '显示转轴', '电源充电', '天线射频', '新形态可靠性'],
+        datasets: [
+            { label: '≥4分（去重后）', data: [24, 23, 11, 8, 4, 8], backgroundColor: '#3b82f6' },
+            { label: '重点专利', data: [10, 12, 8, 8, 4, 8], backgroundColor: '#f59e0b' }
+        ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: '各章高相关与重点专利（件）', font: { size: 14, weight: 'bold' } } }, scales: { y: { ticks: { precision: 0 } } } }
+});
+
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+new Chart(document.getElementById('ch2_applicantsChart'), {
+    type: 'bar',
+    data: {
+        labels: ['深圳实锐泰', '珠海杰赛', '华为', '惠州金百泽', '贵州航天电器', '福莱盈电子', '生益电子', '信利光电'],
+        datasets: [{
+            label: '申请量（件）',
+            data: [22, 14, 3, 3, 3, 3, 3, 2],
+            backgroundColor: '#3b82f6'
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: '第2章 TOP申请人（全量182件，归一化）', font: { size: 14, weight: 'bold' } }
+        },
+        scales: { x: { ticks: { precision: 0 } } }
+    }
+});
+
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+new Chart(document.getElementById('ch3_applicantsChart'), {
+    type: 'bar',
+    data: {
+        labels: ['重庆天实精工', '珠海杰赛', '精工爱普生', '上海感图', '辰瑞光学', '信利光电', '华为', '广东紫文星'],
+        datasets: [{
+            label: '申请量（件）',
+            data: [5, 3, 3, 2, 2, 2, 2, 2],
+            backgroundColor: '#3b82f6'
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: '第3章 TOP申请人（全量106件，归一化）', font: { size: 14, weight: 'bold' } }
+        },
+        scales: { x: { ticks: { precision: 0 } } }
+    }
+});
+
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+new Chart(document.getElementById('ch4_applicantsChart'), {
+    type: 'bar',
+    data: {
+        labels: ['佛山华道超精', '哈尔滨工业大学', '荣耀', '深圳减字科技', 'ULTRAHUMAN', '广州大学', '信利光电', '斯纳普'],
+        datasets: [{
+            label: '申请量（件）',
+            data: [8, 5, 4, 3, 2, 2, 2, 2],
+            backgroundColor: '#3b82f6'
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: '第4章 TOP申请人（全量191件，归一化）', font: { size: 14, weight: 'bold' } }
+        },
+        scales: { x: { ticks: { precision: 0 } } }
+    }
+});
+
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+new Chart(document.getElementById('ch5_applicantsChart'), {
+    type: 'bar',
+    data: {
+        labels: ['佳能', '南京航空航天大学', '昆山联滔电子', '荣耀', 'OPPO', '东南大学', '福州大学', '广东工业大学'],
+        datasets: [{
+            label: '申请量（件）',
+            data: [2, 2, 2, 2, 2, 2, 2, 2],
+            backgroundColor: '#3b82f6'
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: '第5章 TOP申请人（全量124件，归一化）', font: { size: 14, weight: 'bold' } }
+        },
+        scales: { x: { ticks: { precision: 0 } } }
+    }
+});
+
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+new Chart(document.getElementById('ch6_applicantsChart'), {
+    type: 'bar',
+    data: {
+        labels: ['世大新材料', '上海酉尼科线缆', '成都恪赛', 'ULTRAHUMAN', '中电科38所', '国盾量子', 'DuPont', 'Amphenol'],
+        datasets: [{
+            label: '申请量（件）',
+            data: [2, 2, 2, 2, 2, 2, 1, 1],
+            backgroundColor: '#3b82f6'
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: '第6章 TOP申请人（全量59件，归一化）', font: { size: 14, weight: 'bold' } }
+        },
+        scales: { x: { ticks: { precision: 0 } } }
+    }
+});
+
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+new Chart(document.getElementById('ch7_applicantsChart'), {
+    type: 'bar',
+    data: {
+        labels: ['株洲国创轨道', '吉林大学', 'OASIS DEVICES', 'ULTRAHUMAN', '南京航空航天大学', '南开大学', '苏州力亚', '深圳慧明眼镜'],
+        datasets: [{
+            label: '申请量（件）',
+            data: [2, 2, 2, 2, 2, 2, 1, 1],
+            backgroundColor: '#3b82f6'
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: '第7章 TOP申请人（全量94件，归一化）', font: { size: 14, weight: 'bold' } }
+        },
+        scales: { x: { ticks: { precision: 0 } } }
+    }
+});
+
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+}
+
+</script>
+</body>
+</html>
